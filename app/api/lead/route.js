@@ -23,9 +23,15 @@ export async function POST(request) {
       "Ik wil mijn uitslag en praktische tips van Budget Noodpakket ontvangen. Afmelden kan altijd.",
   });
 
-  if (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Opslaan mislukt" }, { status: 500 });
-  }
+if (error) {
+  console.error(error);
+  return NextResponse.json(
+    {
+      error: error.message,
+      details: error
+    },
+    { status: 500 }
+  );
+}
   return NextResponse.json({ ok: true, stored: true });
 }
