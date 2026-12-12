@@ -196,5 +196,7 @@ describe("E-mailverzending (Resend nagebootst)", () => {
     expect(sql).not.toMatch(/drop |delete from|truncate |alter table public\.scans/i);
     expect(sql).toMatch(/unique \(scan_id, email_hash\)/);
     expect(sql).not.toMatch(/\bemail text/);
+    expect(sql).toMatch(/grant select, insert, update, delete on public\.report_sends to service_role/);
+    expect(sql).not.toMatch(/to (anon|authenticated)/);
   });
 });

@@ -15,3 +15,8 @@ create table if not exists public.report_sends (
 create index if not exists report_sends_scan_id_idx on public.report_sends (scan_id);
 
 alter table public.report_sends enable row level security;
+
+-- Alleen de server (service_role) krijgt toegang; bezoekers (anon,
+-- authenticated) niet. Nodig omdat Supabase nieuwe tabellen niet
+-- automatisch openzet voor service_role.
+grant select, insert, update, delete on public.report_sends to service_role;
