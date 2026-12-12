@@ -1,9 +1,20 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **27 van 27 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **38 van 38 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
+| D01 Migratie 002 draait zonder fouten | alle nieuwe kolommen en tabellen bestaan | Zoals verwacht | Geslaagd |
+| D02 Bestaande gegevens blijven behouden | oude scan krijgt 'v0.1', e-mail ongewijzigd | Zoals verwacht | Geslaagd |
+| D03 Migratie is veilig om opnieuw uit te voeren | geen fouten, geen dubbele gegevens | Zoals verwacht | Geslaagd |
+| D04 Oude scan (v0.1) blijft opslaan na de migratie | rij zonder modelversie (= v0.1) | Zoals verwacht | Geslaagd |
+| D05 Nieuwe DQ-72-scan opslaan en via privélink terugvinden | zelfde score | Zoals verwacht | Geslaagd |
+| D06 Privélink is uniek | tweede rij met dezelfde code wordt geweigerd | Zoals verwacht | Geslaagd |
+| D07 RLS staat aan op alle tabellen | geen toegang vanuit de browser zonder policy | Zoals verwacht | Geslaagd |
+| D08 Prijzentabel weigert onzin | onbekende variant en negatieve prijs geven een fout | Zoals verwacht | Geslaagd |
+| P01 Privélink is lang en willekeurig | 32 tekens, nooit twee keer dezelfde | Zoals verwacht | Geslaagd |
+| P02 Medische gegevens worden niet opgeslagen | geen afhankelijkheid, voorraad of signaal in de rij | Zoals verwacht | Geslaagd |
+| P03 Geen urenclaim in nieuwe scans | kolom 'hours' wordt niet gevuld | Zoals verwacht | Geslaagd |
 | E01 Scores binnen 0–100, ondergrens ≤ bovengrens, volledigheid 0–1 | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E02 Effectieve gewichten tellen op tot 100%, ook na herverdeling | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E03 Monotonie: meer bevestigde voorraad verlaagt de score nooit | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |

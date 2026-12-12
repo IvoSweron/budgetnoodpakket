@@ -47,3 +47,24 @@ Alle vragen, punten, tips en teksten staan in `lib/questions.js`. Pas het bestan
 - De service_role key staat alleen bij Netlify, nooit in de code op GitHub.
 - De tabellen zijn afgeschermd: vanuit de browser kan niemand gegevens lezen.
 - Bij de e-mail wordt de toestemmingstekst opgeslagen (AVG).
+
+## Database bijwerken naar DQ-72 (migratie 002)
+
+Nodig vóórdat de nieuwe scan (fase 2, stap 3) live gaat. De huidige scan blijft
+zowel vóór als na de migratie gewoon werken.
+
+1. Maak een back-up: Supabase → **Database** → **Backups** (of exporteer de tabellen `scans` en `leads` via de Table Editor).
+2. Open **SQL Editor** → **New query**.
+3. Plak de inhoud van `supabase/migrations/002_dq72_v1.sql` en klik op **Run**.
+4. Controleer in de **Table Editor**: `scans` heeft nieuwe kolommen (o.a. `model_version`, `result_token`), en er zijn twee nieuwe tabellen: `scan_history` en `prices`.
+
+De migratie verwijdert niets en is veilig om nog een keer uit te voeren.
+Bestaande scans krijgen `model_version = 'v0.1'`.
+
+## Tests
+
+```
+npm install
+npm test               # alle tests
+npm run test:rapport   # tests + TESTRAPPORT.md
+```
