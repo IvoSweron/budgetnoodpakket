@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FREE_TIPS, FLAG_ACTIONS } from "../lib/dq72/config/v1.0/tips";
 import { topShortages, explanation, contributionTotal, pct } from "../lib/dq72/present";
 import { DISCLAIMER } from "../lib/dq72/disclaimer";
+import LocalInfo from "./LocalInfo";
 
 const LEVEL_TEXT = { KRITIEK: "Kritiek", AANDACHTSPUNT: "Aandachtspunt", NIET_VASTGESTELD: "Niet vastgesteld" };
 const LEVEL_COLOR = { KRITIEK: "#c62828", AANDACHTSPUNT: "#e07b00", NIET_VASTGESTELD: "#5b6b76" };
@@ -106,7 +107,7 @@ export default function ResultView({ result, scanId = null, token = null, saved 
         </div>
       )}
 
-      <EmergencyBasics />
+      <LocalInfo />
 
       <Explanation result={result} saved={saved} />
 
@@ -120,19 +121,6 @@ export default function ResultView({ result, scanId = null, token = null, saved 
         {DISCLAIMER}
       </p>
     </>
-  );
-}
-
-function EmergencyBasics() {
-  return (
-    <div className="card">
-      <h2 style={{ marginTop: 0 }}>Belangrijke nummers en kanalen</h2>
-      <p style={{ margin: "6px 0" }}><strong>112</strong> – bij levensgevaar of als elke seconde telt.</p>
-      <p style={{ margin: "6px 0" }}><strong>0900-8844</strong> – politie, als het geen spoed is.</p>
-      <p style={{ margin: "6px 0" }}><strong>NL-Alert</strong> – waarschuwing van de overheid op je mobiele telefoon.</p>
-      <p style={{ margin: "6px 0" }}><strong>Regionale omroep</strong> – bij een ramp de officiële rampenzender in jouw regio. Schrijf de FM-frequentie op.</p>
-      <p className="small">Jouw regionale omroep en veiligheidsregio volgen in een volgende versie, op basis van je postcode.</p>
-    </div>
   );
 }
 

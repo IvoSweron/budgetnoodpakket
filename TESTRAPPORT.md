@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **69 van 69 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **81 van 81 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -25,6 +25,18 @@ Datum: 2026-12-12 · Resultaat: **69 van 69 tests geslaagd**
 | E08 Prijzen en productgegevens beïnvloeden de score niet | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E09 Geen dubbele telling: een powerbank voor het hulpmiddel telt niet ook voor telefoons | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E10 Volledigheid stijgt (of blijft gelijk) als een onzeker onderdeel wordt bevestigd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L01 Postcode 3511 | Utrecht, veiligheidsregio Utrecht, Radio M Utrecht 93.1 FM | Zoals verwacht | Geslaagd |
+| L02 Nieuwste indeling wordt gekozen | jaarcode 2025 boven 2016 en 2020 | Zoals verwacht | Geslaagd |
+| L03 Regiodienst onbereikbaar | wel gemeente en provincie, geen verzonnen rampenzender | Zoals verwacht | Geslaagd |
+| L04 Onbekende postcode | 'niet gevonden' | Zoals verwacht | Geslaagd |
+| L05 Ongeldige invoer | geen verzoek naar PDOK | Zoals verwacht | Geslaagd |
+| L06 Postcodedienst onbereikbaar | nette foutmelding | Zoals verwacht | Geslaagd |
+| L07 Alle 25 veiligheidsregio's hebben een omroep met minstens één FM-frequentie | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L08 FM-frequenties liggen in de FM-band (87,5–108 MHz) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L09 Regio's worden herkend op code én op naam (ook 'Hollands-Midden' en 'Limburg-Zuid') | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L10 Coördinaat uit PDOK wordt goed gelezen | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L11 Elke bron heeft een URL en controledatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L12 Geen opvanglocaties en geen opslag van de postcode | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M01 Voorbeeld 1 (alleenstaand, alles op orde) | score 100, geen signalen | Zoals verwacht | Geslaagd |
 | M02 Voorbeeld 2 (gezin) | zelfde uitkomst als het rekenvoorbeeld in de tests: 37 / 50 | Zoals verwacht | Geslaagd |
 | M03 Voorbeeld 3 (hulpmiddel zonder back-up) | hoge score, KRITIEK, label niet 'Voorbereid' | Zoals verwacht | Geslaagd |
