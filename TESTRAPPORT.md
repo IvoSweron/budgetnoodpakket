@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **38 van 38 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **50 van 50 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -42,3 +42,15 @@ Datum: 2026-12-12 · Resultaat: **38 van 38 tests geslaagd**
 | S15 Gewichten tellen op tot 100% (categorieën en per categorie) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S16 Afronding: half naar boven | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S17 Modelversie wordt vastgelegd; onbekende versie geeft een fout | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S18 Bekende hoeveelheid drinkwater plus andere dranken | status bevestigd, niet onzeker | Zoals verwacht | Geslaagd |
+| V01 Beste antwoorden overal | route klaar, score 100, geen signalen | Zoals verwacht | Geslaagd |
+| V02 Water: 'ja, 36 liter' en 'nee | 36 liter ingevuld' | Zoals verwacht | Geslaagd |
+| V03 Contant geld: 'ja' en 'nee | €200 ingevuld' | Zoals verwacht | Geslaagd |
+| V04 Water 'weet ik niet' | liters onbekend, geen bevestigde dekking | Zoals verwacht | Geslaagd |
+| V05 Antwoord op een verborgen vraag telt niet | babyvoeding zonder baby wordt genegeerd | Zoals verwacht | Geslaagd |
+| V06 Eerder antwoord wijzigen maakt afhankelijk antwoord ongeldig | autoradio vervalt zonder auto | Zoals verwacht | Geslaagd |
+| V07 Gekookt voedsel zonder kooktoestel | telt niet, met barbecue binnen | Zoals verwacht | Geslaagd |
+| V08 Inductie | optie 'gasfornuis' wordt niet aangeboden | Zoals verwacht | Geslaagd |
+| V09 Richtlijnen in de vraagtekst | 36 liter en €200 voor gezin 2+2 | Zoals verwacht | Geslaagd |
+| V10 Alle routes (1.000 willekeurige) | eindigen, geldige score, elk onderdeel beantwoord of niet van toepassing | Zoals verwacht | Geslaagd |
+| V11 Geen urenclaim meer op de scanpagina | geen 'houden het … uur vol' | Zoals verwacht | Geslaagd |
