@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **88 van 88 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Datum: 2026-12-12 · Resultaat: **88 van 88 tests geslaagd**
 | L09 Regio's worden herkend op code én op naam (ook 'Hollands-Midden' en 'Limburg-Zuid') | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | L10 Coördinaat uit PDOK wordt goed gelezen | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | L11 Elke bron heeft een URL en controledatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| L12 Geen opvanglocaties en geen opslag van de postcode | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| L12 Lokale opzoeklogica slaat niets op (bewaard voor het betaalde rapport) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M01 Voorbeeld 1 (alleenstaand, alles op orde) | score 100, geen signalen | Zoals verwacht | Geslaagd |
 | M02 Voorbeeld 2 (gezin) | zelfde uitkomst als het rekenvoorbeeld in de tests: 37 / 50 | Zoals verwacht | Geslaagd |
 | M03 Voorbeeld 3 (hulpmiddel zonder back-up) | hoge score, KRITIEK, label niet 'Voorbereid' | Zoals verwacht | Geslaagd |
@@ -52,6 +52,21 @@ Datum: 2026-12-12 · Resultaat: **88 van 88 tests geslaagd**
 | M06 Gewichten en grenzen komen uit de modelconfiguratie, niet overgetypt | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M07 Elke officiële richtlijn heeft een bron-URL en raadpleegdatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M08 Publiekspagina noemt geen urenvoorspelling als uitkomst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R01 Zes categorieën met dezelfde scores als de berekening | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R02 Tekorten op ernst: kritiek eerst, maximaal drie, advies alleen bij het eerste | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R03 Geen verzonnen tekorten: volledig voorbereid | nul tekorten | Zoals verwacht | Geslaagd |
+| R04 Landelijke noodinformatie: 112, 0900-8844, 1400, NL-Alert, Denk vooruit | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R05 Pdf is precies één A4, ook in het slechtste geval (alle kritieke signalen) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R06 Pdf past op één A4 voor 500 willekeurige huishoudens | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R07 Uitslagpagina bevat geen tips-inschrijving, printknop, postcode of noodkaart | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| R08 Delen bevat alleen de link naar de scan, geen score | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E01 Geldige aanvraag | één e-mail met pdf-bijlage en idempotency-sleutel | Zoals verwacht | Geslaagd |
+| E02 Tweede aanvraag naar hetzelfde adres | geen tweede e-mail | Zoals verwacht | Geslaagd |
+| E03 Maximaal drie adressen per scan | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E04 Resend faalt | nette foutmelding, claim vrijgegeven, opnieuw proberen kan | Zoals verwacht | Geslaagd |
+| E05 Gemanipuleerde antwoorden (andere score dan opgeslagen) | geweigerd | Zoals verwacht | Geslaagd |
+| E06 Ongeldig adres, onbekende code, verlopen scan, honeypot en geen sleutel | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E07 Migratie 003 is alleen toevoegend en slaat geen e-mailadres op | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S01 Eenpersoonshuishouden, alles bevestigd voldoende | 100, volledig, geen signalen | Zoals verwacht | Geslaagd |
 | S02 Rekenvoorbeeld gezin 2+2 | bevestigd 37, mogelijk 50, volledigheid 83,5%, KRITIEK water | Zoals verwacht | Geslaagd |
 | S03 Huishouden met hond zonder voer | aandachtspunt en lagere voedseldekking | Zoals verwacht | Geslaagd |

@@ -27,8 +27,7 @@ export default function RootLayout({ children }) {
             Budget Noodpakket is geen overheidsorganisatie.
           </p>
           <p>
-            <a href="/methode">Zo berekenen we je score</a> · <a href="/methode/technisch">Bronnen en methodologie</a> ·{" "}
-            <a href="/noodkaart">Printbare noodkaart</a>
+            <a href="/methode">Zo berekenen we je score</a> · <a href="/methode/technisch">Bronnen en methodologie</a>
           </p>
           <p>© {new Date().getFullYear()} budgetnoodpakket.nl</p>
         </footer>
