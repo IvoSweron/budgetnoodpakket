@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **50 van 50 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **61 van 61 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -43,6 +43,17 @@ Datum: 2026-12-12 · Resultaat: **50 van 50 tests geslaagd**
 | S16 Afronding: half naar boven | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S17 Modelversie wordt vastgelegd; onbekende versie geeft een fout | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S18 Bekende hoeveelheid drinkwater plus andere dranken | status bevestigd, niet onzeker | Zoals verwacht | Geslaagd |
+| U01 Drie belangrijkste tekorten voor het voorbeeldgezin | drinkwater met 24 liter tekort bovenaan | Zoals verwacht | Geslaagd |
+| U02 Onzekere onderdelen staan niet bij de tekorten | alleen bevestigde of ontbrekende onderdelen | Zoals verwacht | Geslaagd |
+| U03 Volledig voorbereid | geen tekorten | Zoals verwacht | Geslaagd |
+| U04 Berekeningstoelichting | 6 categorieën, 19 onderdelen, bijdragen tellen op tot de score | Zoals verwacht | Geslaagd |
+| U05 Bewaarde uitslag (privélink) | toelichting werkt, medisch onderdeel gemarkeerd als niet opgeslagen | Zoals verwacht | Geslaagd |
+| U06 Bedragen netjes geformatteerd | euro's en liters in het Nederlands | Zoals verwacht | Geslaagd |
+| U07 Privélinkpagina wordt niet geïndexeerd | robots noindex | Zoals verwacht | Geslaagd |
+| U08 Geen belofte van e-mail die nog niet wordt verstuurd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| U09 Niet van toepassing | geen dekking of gewicht getoond | Zoals verwacht | Geslaagd |
+| U10 Percentages met komma | 35,7% | Zoals verwacht | Geslaagd |
+| U11 Medicijnen | geen verwarrende 'aanwezig: onbekend' | Zoals verwacht | Geslaagd |
 | V01 Beste antwoorden overal | route klaar, score 100, geen signalen | Zoals verwacht | Geslaagd |
 | V02 Water: 'ja, 36 liter' en 'nee | 36 liter ingevuld' | Zoals verwacht | Geslaagd |
 | V03 Contant geld: 'ja' en 'nee | €200 ingevuld' | Zoals verwacht | Geslaagd |
