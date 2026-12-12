@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **81 van 81 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **88 van 88 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -25,6 +25,13 @@ Datum: 2026-12-12 · Resultaat: **81 van 81 tests geslaagd**
 | E08 Prijzen en productgegevens beïnvloeden de score niet | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E09 Geen dubbele telling: een powerbank voor het hulpmiddel telt niet ook voor telefoons | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E10 Volledigheid stijgt (of blijft gelijk) als een onzeker onderdeel wordt bevestigd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H01 Belooft geen overlevingstijd meer | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H02 56% met bron van de Rijksoverheid (geen CBS) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H03 Persoonlijk verhaal staat er letterlijk | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H04 €4,95 staat er, als 'Binnenkort beschikbaar', zonder betaallink | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H05 Alle links wijzen naar bestaande pagina's of secties | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H06 Vier knoppen naar de gratis scan | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| H07 Score-disclaimer en ontwerpkeuzes worden genoemd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | L01 Postcode 3511 | Utrecht, veiligheidsregio Utrecht, Radio M Utrecht 93.1 FM | Zoals verwacht | Geslaagd |
 | L02 Nieuwste indeling wordt gekozen | jaarcode 2025 boven 2016 en 2020 | Zoals verwacht | Geslaagd |
 | L03 Regiodienst onbereikbaar | wel gemeente en provincie, geen verzonnen rampenzender | Zoals verwacht | Geslaagd |

@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Budget Noodpakket – Hoeveel uur houd jij het vol?",
+  title: "Budget Noodpakket – Hoe goed ben jij voorbereid?",
   description:
-    "Doe de gratis 72-uurs scan en ontdek in 4 minuten hoe goed jouw huishouden voorbereid is op stroomuitval, wateruitval of internetstoring. Voorbereid hoeft niet duur te zijn.",
+    "Doe de gratis zelfredzaamheidsscan en ontdek hoe goed jouw huishouden is voorbereid op stroomuitval, wateruitval of internetstoring. Voorbereid zijn hoeft niet duur te zijn.",
 };
 
 export default function RootLayout({ children }) {
@@ -12,7 +12,13 @@ export default function RootLayout({ children }) {
       <body>
         <header className="site-header">
           <a href="/" className="logo">Budget Noodpakket</a>
-          <span className="tagline">Voorbereid hoeft niet duur te zijn.</span>
+          <nav className="site-nav" aria-label="Hoofdmenu">
+            <a href="/">Home</a>
+            <a href="/scan">Gratis scan</a>
+            <a href="/#noodplan">Persoonlijk noodplan</a>
+            <a href="/methode">Onze methode</a>
+            <a href="/#ontstaan">Over ons</a>
+          </nav>
         </header>
         <main>{children}</main>
         <footer className="site-footer">
@@ -20,7 +26,10 @@ export default function RootLayout({ children }) {
             Gebaseerd op het 72-uursadvies van de Rijksoverheid (Denk vooruit).
             Budget Noodpakket is geen overheidsorganisatie.
           </p>
-          <p><a href="/methode">Zo berekenen we je score</a> · <a href="/methode/technisch">Methodologie</a></p>
+          <p>
+            <a href="/methode">Zo berekenen we je score</a> · <a href="/methode/technisch">Bronnen en methodologie</a> ·{" "}
+            <a href="/noodkaart">Printbare noodkaart</a>
+          </p>
           <p>© {new Date().getFullYear()} budgetnoodpakket.nl</p>
         </footer>
       </body>
