@@ -31,7 +31,7 @@ export default async function SavedResultPage({ params }) {
   return (
     <>
       <h1 style={{ fontSize: "1.5rem" }}>Jouw bewaarde uitslag</h1>
-      <ResultView result={saved} token={token} saved assessedAt={saved.assessedAt} />
+      <ResultView result={saved} saved assessedAt={saved.assessedAt} />
       <p><a href="/scan" className="btn btn-secondary btn-block">Doe de scan opnieuw</a></p>
     </>
   );

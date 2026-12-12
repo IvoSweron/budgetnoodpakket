@@ -1,231 +1,162 @@
 "use client";
 
-import { useState } from "react";
-import { FREE_TIPS, FLAG_ACTIONS } from "../lib/dq72/config/v1.0/tips";
-import { topShortages, explanation, contributionTotal, pct } from "../lib/dq72/present";
+import { useRef, useState } from "react";
+import { buildReport, formatDate, SCORE_NOTE } from "../lib/dq72/report";
 import { DISCLAIMER } from "../lib/dq72/disclaimer";
-import LocalInfo from "./LocalInfo";
 
-const LEVEL_TEXT = { KRITIEK: "Kritiek", AANDACHTSPUNT: "Aandachtspunt", NIET_VASTGESTELD: "Niet vastgesteld" };
-const LEVEL_COLOR = { KRITIEK: "#c62828", AANDACHTSPUNT: "#e07b00", NIET_VASTGESTELD: "#5b6b76" };
-const LABELS = { voorbereid: "Voorbereid", op_weg: "Op weg", basis: "Basis", kwetsbaar: "Kwetsbaar" };
 const LABEL_COLOR = { voorbereid: "#2e7d32", op_weg: "#c9a400", basis: "#e07b00", kwetsbaar: "#c62828" };
 const barColor = (s) => (s >= 80 ? "#2e7d32" : s >= 60 ? "#c9a400" : s >= 40 ? "#e07b00" : "#c62828");
 
-// saved = true: uitslag is opgehaald via de privélink (zonder medische gegevens).
-export default function ResultView({ result, scanId = null, token = null, saved = false, assessedAt = null }) {
-  const { scoreConfirmed, scorePossible, completeness, provisional, categories, flags = [], uncertainties = [] } = result;
-  const labelKey = typeof result.label === "string" ? result.label : result.label?.key;
-  const critical = flags.filter((f) => f.level === "KRITIEK");
-  const others = flags.filter((f) => f.level !== "KRITIEK");
-  const cats = Object.entries(categories || {}).filter(([, c]) => c.applicable);
-  const weakest = cats.slice().sort((a, b) => a[1].scoreConfirmed - b[1].scoreConfirmed)[0]?.[0];
-  const shortages = topShortages(result, 3);
+// Uitslag op het scherm: A score, B categorieën, C tekorten, D landelijke
+// noodinformatie, daarna de pdf per e-mail en delen. Dezelfde samenvatting
+// (buildReport) wordt server-side gebruikt voor de pdf.
+// facts + token: nodig om de pdf te laten versturen (alleen bij een verse scan).
+export default function ResultView({ result, facts = null, token = null, saved = false, assessedAt = null }) {
+  const r = buildReport(result, { assessedAt });
 
   return (
     <>
-      {critical.length > 0 && (
-        <div className="card" style={{ borderLeft: "6px solid #c62828" }}>
-          <h2 style={{ marginTop: 0 }}>
-            {scoreConfirmed >= 60 ? "Je hebt een goede voorbereidingsscore, maar " : ""}
-            {scoreConfirmed >= 60 ? "er " : "Er "}
-            {critical.length === 1 ? "is 1 belangrijk tekort dat" : `zijn ${critical.length} belangrijke tekorten die`} eerst aandacht {critical.length === 1 ? "verdient" : "verdienen"}.
-          </h2>
-          {critical.map((f, i) => (
-            <div key={i} style={{ marginBottom: 12 }}>
-              <p style={{ margin: "0 0 4px" }}><strong>{f.message}</strong></p>
-              {FLAG_ACTIONS[f.item] && <p className="tip" style={{ margin: "4px 0" }}>Wat je vandaag kunt doen: {FLAG_ACTIONS[f.item]}</p>}
-              <p className="small" style={{ margin: 0 }}>Regel: {f.rule}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
+      {/* A. Score */}
       <div className="card meter">
-        <p className="meter-sub" style={{ margin: 0 }}>Jouw 72-uurs voorbereidingsscore</p>
+        <p className="meter-sub" style={{ margin: 0 }}>Jouw voorbereidingsscore</p>
         <div className="meter-hours" style={{ margin: "8px 0" }}>
-          {scoreConfirmed}<span style={{ fontSize: "1.5rem", fontWeight: 600 }}> / 100</span>
+          {r.score}<span style={{ fontSize: "1.5rem", fontWeight: 600 }}> van 100</span>
         </div>
-        {labelKey && <div className="risk-badge" style={{ background: LABEL_COLOR[labelKey] }}>{LABELS[labelKey]}</div>}
-        {scorePossible > scoreConfirmed && (
-          <p>Kan oplopen tot <strong>{scorePossible}</strong> als de onzekere onderdelen in orde blijken.</p>
+        {r.label && <div className="risk-badge" style={{ background: LABEL_COLOR[r.labelKey] }}>{r.label}</div>}
+        {(r.provisional || r.scorePossible > r.score) && (
+          <p style={{ marginBottom: 0 }}>
+            {r.provisional ? "Voorlopige score: veel antwoorden waren onbekend. " : ""}
+            {r.scorePossible > r.score ? <>Kan oplopen tot <strong>{r.scorePossible}</strong> als de onzekere onderdelen in orde blijken.</> : null}
+          </p>
         )}
         <p className="small">
-          Volledigheid van de beoordeling: {Math.round(completeness * 100)}%{provisional ? " · voorlopige score" : ""}.
-          Gebaseerd op je eigen antwoorden, niet onafhankelijk gecontroleerd.
-          {assessedAt ? ` Beoordeeld op ${new Date(assessedAt).toLocaleDateString("nl-NL")}.` : ""}
+          {SCORE_NOTE} <a href="/methode">Zo berekenen we je score</a>.
+          {saved && assessedAt ? ` Beoordeeld op ${formatDate(assessedAt)}.` : ""}
         </p>
+        {r.critical.length > 0 && (
+          <div className="result-critical">
+            <strong>Let op: {r.critical.length === 1 ? "1 kritiek tekort" : `${r.critical.length} kritieke tekorten`}</strong>
+            <ul>{r.critical.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
+        )}
       </div>
 
-      {shortages.length > 0 && (
-        <div className="card">
-          <h2 style={{ marginTop: 0 }}>Je drie belangrijkste tekorten</h2>
-          {shortages.map((s) => (
-            <p key={s.item} style={{ margin: "8px 0" }}>
-              <strong>{s.label}:</strong> {s.text}
-            </p>
-          ))}
-        </div>
-      )}
-
-      {uncertainties.length > 0 && (
-        <div className="card">
-          <h2 style={{ marginTop: 0 }}>Controleer dit, dan kan je score stijgen</h2>
-          {uncertainties.slice(0, 5).map((u) => (
-            <p key={u.item} style={{ margin: "6px 0" }}>
-              • {u.label} <span className="small">({u.status === "onbekend" ? "onbekend" : "niet gecontroleerd"}, tot {Math.round(u.possibleGainPoints)} punten)</span>
-            </p>
-          ))}
-        </div>
-      )}
-
-      {others.length > 0 && (
-        <div className="card">
-          <h2 style={{ marginTop: 0 }}>Aandachtspunten</h2>
-          {others.map((f, i) => (
-            <p key={i} style={{ margin: "6px 0" }}>
-              <span style={{ color: LEVEL_COLOR[f.level], fontWeight: 600 }}>{LEVEL_TEXT[f.level]}:</span> {f.message}
-            </p>
-          ))}
-        </div>
-      )}
-
+      {/* B. Categorieën */}
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Jouw score per onderdeel</h2>
-        {cats.map(([key, c]) => (
-          <div key={key} className={`bar-row ${key === weakest ? "weakest" : ""}`}>
-            <div className="bar-label"><span>{c.label}</span><span>{c.scoreConfirmed}</span></div>
-            <div className="bar"><div style={{ width: `${c.scoreConfirmed}%`, background: barColor(c.scoreConfirmed) }} /></div>
+        {r.categories.map((c) => (
+          <div key={c.label} className="bar-row">
+            <div className="bar-label"><span>{c.label}</span><span>{c.score}</span></div>
+            <div className="bar"><div style={{ width: `${c.score}%`, background: barColor(c.score) }} /></div>
           </div>
         ))}
       </div>
 
-      {weakest && (
+      {/* C. Tekorten */}
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>
+          {r.shortages.length > 1 ? `Jouw ${r.shortages.length === 3 ? "drie" : "twee"} belangrijkste tekorten` : r.shortages.length === 1 ? "Jouw belangrijkste tekort" : "Jouw tekorten"}
+        </h2>
+        {r.shortages.length === 0 && <p>Er zijn geen bevestigde tekorten gevonden. Goed bezig!</p>}
+        <ol className="result-shortages">
+          {r.shortages.map((s) => (
+            <li key={s.item}>
+              <strong>{s.label}</strong>{s.critical && <span className="result-tag">Kritiek</span>}
+              <div>{s.text}</div>
+              {s.advice && <div className="tip" style={{ marginTop: 8 }}>Wat je kunt doen: {s.advice}</div>}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* D. Landelijke noodinformatie */}
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Landelijke noodinformatie</h2>
+        {r.national.map((n) => (
+          <p key={n.label} style={{ margin: "6px 0" }}>
+            <strong>{n.url ? <a href={n.url} target="_blank" rel="noopener noreferrer">{n.label}</a> : n.label}</strong> – {n.text}
+          </p>
+        ))}
+      </div>
+
+      {facts && token ? <ReportForm facts={facts} token={token} /> : !saved && (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>Gratis actie voor vandaag</h2>
-          <div className="tip">{FREE_TIPS[weakest]}</div>
+          <h2 style={{ marginTop: 0 }}>Ontvang jouw gratis uitslag als PDF</h2>
+          <p className="small">Je uitslag kon niet worden opgeslagen, daardoor kunnen we de pdf nu niet versturen. Doe de scan later opnieuw.</p>
         </div>
       )}
 
-      <LocalInfo />
+      <Share />
 
-      <Explanation result={result} saved={saved} />
-
-      {token && <SaveLink token={token} />}
-
-      {!saved && <LeadForm scanId={scanId} score={scoreConfirmed} />}
-
-      <Share score={scoreConfirmed} />
-
-      <p className="small">
-        {DISCLAIMER}
-      </p>
+      <p className="small">{DISCLAIMER}</p>
     </>
   );
 }
 
-function Explanation({ result, saved }) {
-  const [open, setOpen] = useState(false);
-  const groups = explanation(result);
-  const total = contributionTotal(result);
+function ReportForm({ facts, token }) {
+  const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
+  const [state, setState] = useState({ status: "idle", message: "" });
+  const busy = useRef(false);
+
+  async function submit(e) {
+    e.preventDefault();
+    if (busy.current || state.status === "done") return; // geen dubbele verzending
+    busy.current = true;
+    setState({ status: "sending", message: "" });
+    try {
+      const res = await fetch("/api/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, token, facts, website }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) setState({ status: "done", message: `De pdf is verstuurd naar ${email}. Kijk ook in je map met ongewenste e-mail als je hem niet ziet.` });
+      else setState({ status: data.reason === "al_verstuurd" ? "done" : "error", message: data.message || "Het versturen is niet gelukt. Probeer het opnieuw." });
+    } catch {
+      setState({ status: "error", message: "Geen verbinding. Controleer je internet en probeer het opnieuw." });
+    } finally {
+      busy.current = false;
+    }
+  }
+
   return (
     <div className="card">
-      <button className="btn btn-secondary btn-block" onClick={() => setOpen(!open)} aria-expanded={open}>
-        {open ? "Verberg de berekening" : "Bekijk hoe jouw score is berekend"}
-      </button>
-      {open && (
-        <div style={{ marginTop: 16 }}>
-          <p>
-            Je score is de som van 19 onderdelen in 6 categorieën. Per onderdeel kijken we wat jouw huishouden nodig
-            heeft, wat er is en of het bruikbaar is. Alleen wat je als werkend hebt bevestigd telt mee in de score; wat
-            onzeker is telt alleen mee in het bereik.
-          </p>
-          <p className="small">
-            Onderdeelscore = dekking (0–100%). Categoriescore = gewogen som van de onderdelen. Totaalscore = gewogen som
-            van de categorieën. Onderdelen die niet op jou van toepassing zijn tellen niet mee; hun gewicht gaat naar de
-            andere onderdelen in dezelfde categorie.
-          </p>
-          {groups.map((g) => (
-            <div key={g.key} style={{ marginTop: 16 }}>
-              <h3 style={{ marginBottom: 4 }}>
-                {g.label} – {g.applicable ? `${g.scoreConfirmed} van 100` : "niet van toepassing"}
-              </h3>
-              <p className="small" style={{ marginTop: 0 }}>
-                Gewicht in de totaalscore: {g.effectiveWeight != null ? pct(g.effectiveWeight) : "–"}
-              </p>
-              {g.rows.map((r) => (
-                <div key={r.item} style={{ borderTop: "1px solid var(--line)", padding: "8px 0", fontSize: "0.9rem" }}>
-                  <strong>{r.label}</strong>
-                  {r.redacted ? (
-                    <div className="small">{r.note}</div>
-                  ) : (
-                    <>
-                      {" "}– {r.status}
-                      {r.need && <div>Nodig: {r.need} · Aanwezig: {r.available}{r.shortage ? ` · Tekort: ${r.shortage}` : ""}{r.reserve ? ` · Reserve: ${r.reserve}` : ""}</div>}
-                      {r.coverage && <div>
-                        Dekking: {r.coverage}{r.coveragePossible ? ` (mogelijk ${r.coveragePossible})` : ""}
-                        {r.weightInCategory ? ` · Gewicht: ${r.weightInCategory} · Bijdrage: ${r.contribution} punten` : ""}
-                      </div>}
-                      {r.guideline && (
-                        <div className="small">
-                          Richtlijn: {r.guideline.origin === "officieel" ? "officieel" : "eigen ontwerpkeuze"}
-                          {r.guideline.url ? <> – <a href={r.guideline.url} target="_blank" rel="noopener noreferrer">{r.guideline.source}</a> (geraadpleegd {r.guideline.checked})</> : r.guideline.note ? ` – ${r.guideline.note}` : ""}
-                        </div>
-                      )}
-                      {r.dependencies.map((d, i) => <div key={i} className="small">Afhankelijk: {d}</div>)}
-                      {r.notes.map((n, i) => <div key={i} className="small">{n}</div>)}
-                    </>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
-          <p style={{ marginTop: 16 }}>
-            <strong>Totaal:</strong> {(Math.round(total * 10) / 10).toLocaleString("nl-NL")} punten, afgerond {result.scoreConfirmed}.
-          </p>
-          <p className="small">
-            Model: {result.modelVersion}. Gewichten en grenzen zijn eigen ontwerpkeuzes; de hoeveelheden water en
-            contant geld komen uit de richtlijnen van de Rijksoverheid.
-            {saved ? " Medische onderdelen worden niet opgeslagen en ontbreken daarom in deze bewaarde uitslag." : ""}
-          </p>
-          <p className="small">
-            Meer weten? Lees <a href="/methode">hoe we je score berekenen</a> of de volledige{" "}
-            <a href="/methode/technisch">technische methodologie</a>.
-          </p>
-        </div>
+      <h2 style={{ marginTop: 0 }}>Ontvang jouw gratis uitslag als PDF</h2>
+      <p>We sturen je uitslag als overzichtelijke pdf van één A4 naar je e-mail. Zo kun je hem bewaren.</p>
+      {state.status === "done" ? (
+        <p className="success" role="status">{state.message}</p>
+      ) : (
+        <form onSubmit={submit} noValidate>
+          <label htmlFor="report-email" className="small">E-mailadres</label>
+          <input id="report-email" type="email" required autoComplete="email" placeholder="jouw@email.nl" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <div className="hp" aria-hidden="true">
+            <label>Laat dit veld leeg <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+          </div>
+          <button className="btn btn-block" disabled={state.status === "sending"}>
+            {state.status === "sending" ? "Bezig met versturen..." : "Stuur mij de pdf"}
+          </button>
+          {state.status === "error" && <p className="result-error" role="alert">{state.message}</p>}
+        </form>
       )}
+      <p className="small">
+        We gebruiken je e-mailadres alleen om deze pdf te versturen. We sturen je geen nieuwsbrieven en slaan je
+        adres niet op in onze database. De e-mail wordt verstuurd via de dienst Resend.
+      </p>
     </div>
   );
 }
 
-function SaveLink({ token }) {
+function Share() {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== "undefined" ? `${window.location.origin}/uitslag/${token}` : `/uitslag/${token}`;
-  return (
-    <div className="card">
-      <h2 style={{ marginTop: 0 }}>Bewaar je uitslag</h2>
-      <p>Met deze persoonlijke link kun je je uitslag later terugzien. Iedereen met de link kan hem openen, dus deel hem alleen met wie je vertrouwt.</p>
-      <input type="text" readOnly value={url} onFocus={(e) => e.target.select()} aria-label="Persoonlijke link" />
-      <div className="share-row">
-        <button className="btn btn-secondary" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); } catch {} }}>
-          {copied ? "Gekopieerd" : "Kopieer link"}
-        </button>
-        <button className="btn btn-secondary" onClick={() => window.print()}>Afdrukken</button>
-      </div>
-      <p className="small">Medische antwoorden worden niet opgeslagen en staan niet in de bewaarde uitslag.</p>
-    </div>
-  );
-}
-
-function Share({ score }) {
-  const shareText = `Mijn 72-uurs voorbereidingsscore is ${score} van 100. Hoe goed ben jij voorbereid op 72 uur zonder stroom, water of internet? Doe de gratis scan:`;
+  const shareText = "Hoe goed ben jij voorbereid op 72 uur zonder stroom, water of internet? Doe de gratis scan:";
   const shareUrl = "https://budgetnoodpakket.nl/scan";
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
   async function nativeShare() {
     if (navigator.share) {
       try { await navigator.share({ text: shareText, url: shareUrl }); } catch {}
     } else {
-      try { await navigator.clipboard.writeText(`${shareText} ${shareUrl}`); alert("Link gekopieerd"); } catch {}
+      try { await navigator.clipboard.writeText(`${shareText} ${shareUrl}`); setCopied(true); } catch {}
     }
   }
   return (
@@ -233,49 +164,9 @@ function Share({ score }) {
       <h2 style={{ marginTop: 0 }}>Hoe goed zijn je familie en vrienden voorbereid?</h2>
       <div className="share-row">
         <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">Deel via WhatsApp</a>
-        <button className="btn btn-secondary" onClick={nativeShare}>Andere manier delen</button>
+        <button className="btn btn-secondary" onClick={nativeShare}>{copied ? "Link gekopieerd" : "Andere manier delen"}</button>
       </div>
-      <p className="small">We delen alleen je score, geen persoonlijke gegevens.</p>
-    </div>
-  );
-}
-
-function LeadForm({ scanId, score }) {
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("idle");
-
-  async function submit(e) {
-    e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, consent, scanId }),
-      });
-      setStatus(res.ok ? "done" : "error");
-    } catch {
-      setStatus("error");
-    }
-  }
-
-  if (status === "done") {
-    return <div className="card"><p className="success">Gelukt! Je bent ingeschreven voor praktische tips per e-mail.</p></div>;
-  }
-  return (
-    <div className="card">
-      <h2 style={{ marginTop: 0 }}>Ontvang tips om je score te verhogen</h2>
-      <p>Praktische stappen om je score van {score} te verhogen, zonder dure aankopen.</p>
-      <form onSubmit={submit}>
-        <input type="email" required placeholder="jouw@email.nl" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="E-mailadres" />
-        <label className="consent">
-          <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>Ik wil mijn uitslag en praktische tips van Budget Noodpakket ontvangen. Afmelden kan altijd.</span>
-        </label>
-        <button className="btn btn-block" disabled={status === "sending"}>{status === "sending" ? "Bezig..." : "Stuur mij tips"}</button>
-        {status === "error" && <p className="small">Er ging iets mis. Probeer het nog eens.</p>}
-      </form>
+      <p className="small">We delen alleen de link naar de gratis scan, niet jouw uitslag.</p>
     </div>
   );
 }

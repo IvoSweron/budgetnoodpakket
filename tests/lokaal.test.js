@@ -110,10 +110,9 @@ describe("Lokale noodinformatie", () => {
     }
   });
 
-  it("L12 Geen opvanglocaties en geen opslag van de postcode", () => {
-    const api = readFileSync(join(__dirname, "..", "app", "api", "local-info", "route.js"), "utf8");
-    expect(api).not.toMatch(/supabase|insert|console\.log/i);
-    const card = readFileSync(join(__dirname, "..", "app", "noodkaart", "page.js"), "utf8");
-    expect(card).not.toMatch(/fetch\(["'`]\/api\/(scan|lead)/);
+  it("L12 Lokale opzoeklogica slaat niets op (bewaard voor het betaalde rapport)", () => {
+    const src = readFileSync(join(__dirname, "..", "lib", "local-info", "lookup.js"), "utf8");
+    expect(src).not.toMatch(/supabase|insert|console\.log/i);
   });
+
 });

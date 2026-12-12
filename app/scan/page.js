@@ -19,7 +19,7 @@ export default function ScanPage() {
   async function finish(finalAnswers) {
     const facts = answersToFacts(finalAnswers);
     const local = computeResult(facts);
-    setDone({ result: local, id: null, token: null });
+    setDone({ result: local, id: null, token: null, facts });
     window.scrollTo({ top: 0, behavior: "smooth" });
     try {
       const res = await fetch("/api/scan", {
@@ -28,7 +28,7 @@ export default function ScanPage() {
         body: JSON.stringify({ facts }),
       });
       const data = await res.json();
-      setDone({ result: data.result || local, id: data.id || null, token: data.token || null });
+      setDone({ result: data.result || local, id: data.id || null, token: data.token || null, facts });
     } catch {
       // Opslaan mislukt: de uitslag werkt gewoon.
     }
@@ -48,7 +48,7 @@ export default function ScanPage() {
     if (prev) setCursor(prev);
   }
 
-  if (done) return <ResultView result={done.result} scanId={done.id} token={done.token} />;
+  if (done) return <ResultView result={done.result} facts={done.facts} token={done.token} />;
   if (!current) return null;
 
   const position = visible.indexOf(current.step.id) + 1;

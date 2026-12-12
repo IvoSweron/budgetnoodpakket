@@ -155,3 +155,13 @@ input[type="email"], input[type="text"] {
 @media (min-width: 1000px) {
   .home-pillars { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Uitslag */
+.result-critical { text-align: left; background: #fdecea; border-left: 5px solid #c62828; border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+.result-critical ul { margin: 6px 0 0; padding-left: 1.2em; }
+.result-shortages { margin: 0; padding-left: 1.3em; }
+.result-shortages li { margin-bottom: 14px; }
+.result-shortages li:last-child { margin-bottom: 0; }
+.result-tag { display: inline-block; margin-left: 8px; background: #fdecea; color: #c62828; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; font-weight: 600; }
+.result-error { color: #c62828; font-weight: 600; margin: 8px 0 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
