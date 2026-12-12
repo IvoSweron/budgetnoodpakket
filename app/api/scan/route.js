@@ -28,12 +28,12 @@ async function handleDq72(facts) {
   if (!supabase) return NextResponse.json({ result, token: null, stored: false });
 
   const record = buildScanRecord(facts, result);
-  const { error } = await supabase.from("scans").insert(record);
+  const { data, error } = await supabase.from("scans").insert(record).select("id").single();
   if (error) {
     console.error(error);
-    return NextResponse.json({ result, token: null, stored: false });
+    return NextResponse.json({ result, token: null, id: null, stored: false });
   }
-  return NextResponse.json({ result, token: record.result_token, stored: true });
+  return NextResponse.json({ result, token: record.result_token, id: data.id, stored: true });
 }
 
 async function handleLegacy(body) {

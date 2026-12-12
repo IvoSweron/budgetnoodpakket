@@ -164,3 +164,14 @@ describe("Scenario's", () => {
     expect(() => computeResult(volledigVoorbereid(), "9.9")).toThrow(/Onbekende modelversie/);
   });
 });
+
+describe("Scenario's (aanvulling stap 3)", () => {
+  it("S18 Bekende hoeveelheid drinkwater plus andere dranken → status bevestigd, niet onzeker", () => {
+    const f = volledigVoorbereid({ adults: 4, phones: 1, cooking: "gas" });
+    f.drinkwater = { liters: 12, otherDrinksLiters: 8 };
+    const r = computeResult(f);
+    expect(audit(r, "drinkwater").status).toBe("bevestigd");
+    expect(r.uncertainties.map((u) => u.item)).not.toContain("drinkwater");
+    expect(audit(r, "drinkwater").coveragePossible).toBeGreaterThan(audit(r, "drinkwater").coverageConfirmed);
+  });
+});
