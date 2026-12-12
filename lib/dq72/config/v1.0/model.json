@@ -1,0 +1,90 @@
+{
+  "modelVersion": "DQ-72 v1.0",
+  "publicName": "72-uurs voorbereidingsscore",
+  "periodDays": 3,
+  "guidelines": {
+    "drinkwaterLitersPerPersonPerDay": {
+      "value": 3,
+      "origin": "officieel",
+      "source": "Rijksoverheid – Wat zit er in een noodpakket?",
+      "url": "https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket",
+      "checked": "2026-12-12"
+    },
+    "cashPerAdult": {
+      "value": 70,
+      "origin": "officieel",
+      "source": "Rijksoverheid – Wat zit er in een noodpakket? (\"Dit bedrag is een advies\")",
+      "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/terrorismebestrijding/vraag-en-antwoord/veiligheidsregios-en-crisisbeheersing/wat-zit-er-in-een-noodpakket",
+      "checked": "2026-12-12"
+    },
+    "cashPerChild": {
+      "value": 30,
+      "origin": "officieel",
+      "source": "Rijksoverheid – Wat zit er in een noodpakket? (\"Dit bedrag is een advies\")",
+      "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/terrorismebestrijding/vraag-en-antwoord/veiligheidsregios-en-crisisbeheersing/wat-zit-er-in-een-noodpakket",
+      "checked": "2026-12-12"
+    },
+    "periodDays": {
+      "value": 3,
+      "origin": "officieel",
+      "source": "Informatieboekje 'Bereid je voor op een noodsituatie' (72 uur)",
+      "url": "https://zoek.officielebekendmakingen.nl/dossier/blg-1223957.pdf",
+      "checked": "2026-12-12"
+    },
+    "phoneChargesPerPhonePerDay": {
+      "value": 1,
+      "origin": "ontwerpkeuze",
+      "note": "Geen officiële norm. Besluit 5 (12 december 2026)."
+    }
+  },
+  "categories": {
+    "water_voedsel": { "label": "Water en voedsel", "weight": 0.30 },
+    "energie": { "label": "Energie, licht en warmte", "weight": 0.20 },
+    "communicatie": { "label": "Informatie en communicatie", "weight": 0.15 },
+    "gezondheid": { "label": "Gezondheid en hygiëne", "weight": 0.15 },
+    "geld": { "label": "Geld en documenten", "weight": 0.10 },
+    "noodplan": { "label": "Noodplan en netwerk", "weight": 0.10 }
+  },
+  "items": {
+    "drinkwater": { "category": "water_voedsel", "weight": 0.45, "label": "Drinkwater", "type": "kwantitatief" },
+    "voedsel": { "category": "water_voedsel", "weight": 0.45, "label": "Voedsel", "type": "kwantitatief" },
+    "sanitairwater": { "category": "water_voedsel", "weight": 0.10, "label": "Extra water en sanitair", "type": "ordinaal" },
+    "telefoon": { "category": "energie", "weight": 0.30, "label": "Telefoon opladen", "type": "kwantitatief" },
+    "verlichting": { "category": "energie", "weight": 0.25, "label": "Verlichting", "type": "ordinaal" },
+    "warmte": { "category": "energie", "weight": 0.30, "label": "Warmte", "type": "ordinaal" },
+    "afsluiten": { "category": "energie", "weight": 0.15, "label": "Nutsvoorzieningen afsluiten", "type": "kennis" },
+    "ontvanger": { "category": "communicatie", "weight": 0.45, "label": "Ontvanger zonder stroom en internet", "type": "voorziening" },
+    "contacten": { "category": "communicatie", "weight": 0.25, "label": "Contactgegevens op papier", "type": "ordinaal" },
+    "kanalen": { "category": "communicatie", "weight": 0.30, "label": "Kennis officiële kanalen", "type": "kennis" },
+    "medisch": { "category": "gezondheid", "weight": 0.50, "label": "Medicijnen en hulpmiddelen", "type": "kwantitatief" },
+    "ehbo": { "category": "gezondheid", "weight": 0.25, "label": "EHBO", "type": "voorziening" },
+    "hygiene": { "category": "gezondheid", "weight": 0.25, "label": "Hygiëne", "type": "ordinaal" },
+    "contant": { "category": "geld", "weight": 0.50, "label": "Contant geld", "type": "kwantitatief" },
+    "documenten": { "category": "geld", "weight": 0.30, "label": "Documenten", "type": "voorziening" },
+    "sleutels": { "category": "geld", "weight": 0.20, "label": "Reservesleutels", "type": "voorziening" },
+    "afspraken": { "category": "noodplan", "weight": 0.40, "label": "Gezinsafspraken", "type": "ordinaal" },
+    "noodspullen": { "category": "noodplan", "weight": 0.30, "label": "Noodspullen op één plek", "type": "ordinaal" },
+    "netwerk": { "category": "noodplan", "weight": 0.30, "label": "Hulpnetwerk", "type": "ordinaal" }
+  },
+  "designChoices": {
+    "ordinalLevels": { "value": [0, 0.5, 1], "note": "0 = ontbreekt of onveilig, 0,5 = gedeeltelijk, 1 = voldoende voor iedereen" },
+    "otherDrinksMaxShareOfWaterNeed": { "value": 0.25, "note": "Besluit 4: andere dranken en zuivering alleen in de mogelijke score, maximaal 25% van de drinkwaterbehoefte" },
+    "provisionalBelowCompleteness": { "value": 0.60, "note": "Besluit 2: onder 60% volledigheid heet de score 'voorlopig'" },
+    "labels": {
+      "value": [
+        { "min": 80, "key": "voorbereid", "label": "Voorbereid" },
+        { "min": 60, "key": "op_weg", "label": "Op weg" },
+        { "min": 40, "key": "basis", "label": "Basis" },
+        { "min": 0, "key": "kwetsbaar", "label": "Kwetsbaar" }
+      ],
+      "note": "Op basis van de bevestigde score. Met een KRITIEK-signaal nooit 'Voorbereid'."
+    }
+  },
+  "criticalRules": {
+    "drinkwaterCriticalBelow": { "value": 0.5, "origin": "ontwerpkeuze" },
+    "voedselCriticalBelowDays": { "value": 1, "origin": "ontwerpkeuze" },
+    "babyFoodCriticalBelowDays": { "value": 3, "origin": "officiële periode" },
+    "medicationCriticalBelowDays": { "value": 3, "origin": "officiële periode" },
+    "petSuppliesAttentionBelowDays": { "value": 3, "origin": "officiële periode" }
+  }
+}
