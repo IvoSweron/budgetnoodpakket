@@ -20,6 +20,7 @@ export default function RootLayout({ children }) {
             Gebaseerd op het 72-uursadvies van de Rijksoverheid (Denk vooruit).
             Budget Noodpakket is geen overheidsorganisatie.
           </p>
+          <p><a href="/methode">Zo berekenen we je score</a> · <a href="/methode/technisch">Methodologie</a></p>
           <p>© {new Date().getFullYear()} budgetnoodpakket.nl</p>
         </footer>
       </body>

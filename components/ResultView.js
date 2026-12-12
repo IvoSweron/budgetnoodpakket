@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FREE_TIPS, FLAG_ACTIONS } from "../lib/dq72/config/v1.0/tips";
 import { topShortages, explanation, contributionTotal, pct } from "../lib/dq72/present";
+import { DISCLAIMER } from "../lib/dq72/disclaimer";
 
 const LEVEL_TEXT = { KRITIEK: "Kritiek", AANDACHTSPUNT: "Aandachtspunt", NIET_VASTGESTELD: "Niet vastgesteld" };
 const LEVEL_COLOR = { KRITIEK: "#c62828", AANDACHTSPUNT: "#e07b00", NIET_VASTGESTELD: "#5b6b76" };
@@ -116,10 +117,7 @@ export default function ResultView({ result, scanId = null, token = null, saved 
       <Share score={scoreConfirmed} />
 
       <p className="small">
-        De voorbereidingsscore is gebaseerd op officiële voorbereidingsrichtlijnen en een eigen beoordelingsmodel.
-        De gewichten en scoregrenzen zijn ontwerpkeuzes en zijn nog niet wetenschappelijk gevalideerd. De score geeft
-        inzicht in de voorbereiding van een huishouden, maar vormt geen garantie voor veiligheid of zelfredzaamheid
-        tijdens een daadwerkelijke noodsituatie.
+        {DISCLAIMER}
       </p>
     </>
   );
@@ -201,6 +199,10 @@ function Explanation({ result, saved }) {
             Model: {result.modelVersion}. Gewichten en grenzen zijn eigen ontwerpkeuzes; de hoeveelheden water en
             contant geld komen uit de richtlijnen van de Rijksoverheid.
             {saved ? " Medische onderdelen worden niet opgeslagen en ontbreken daarom in deze bewaarde uitslag." : ""}
+          </p>
+          <p className="small">
+            Meer weten? Lees <a href="/methode">hoe we je score berekenen</a> of de volledige{" "}
+            <a href="/methode/technisch">technische methodologie</a>.
           </p>
         </div>
       )}

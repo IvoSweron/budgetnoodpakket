@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-12 · Resultaat: **61 van 61 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **69 van 69 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -25,6 +25,14 @@ Datum: 2026-12-12 · Resultaat: **61 van 61 tests geslaagd**
 | E08 Prijzen en productgegevens beïnvloeden de score niet | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E09 Geen dubbele telling: een powerbank voor het hulpmiddel telt niet ook voor telefoons | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E10 Volledigheid stijgt (of blijft gelijk) als een onzeker onderdeel wordt bevestigd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| M01 Voorbeeld 1 (alleenstaand, alles op orde) | score 100, geen signalen | Zoals verwacht | Geslaagd |
+| M02 Voorbeeld 2 (gezin) | zelfde uitkomst als het rekenvoorbeeld in de tests: 37 / 50 | Zoals verwacht | Geslaagd |
+| M03 Voorbeeld 3 (hulpmiddel zonder back-up) | hoge score, KRITIEK, label niet 'Voorbereid' | Zoals verwacht | Geslaagd |
+| M04 Uitslag en beide methodologiepagina's tonen dezelfde verplichte verantwoordingstekst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| M05 Technische methodologie heeft alle 21 hoofdstukken | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| M06 Gewichten en grenzen komen uit de modelconfiguratie, niet overgetypt | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| M07 Elke officiële richtlijn heeft een bron-URL en raadpleegdatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| M08 Publiekspagina noemt geen urenvoorspelling als uitkomst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S01 Eenpersoonshuishouden, alles bevestigd voldoende | 100, volledig, geen signalen | Zoals verwacht | Geslaagd |
 | S02 Rekenvoorbeeld gezin 2+2 | bevestigd 37, mogelijk 50, volledigheid 83,5%, KRITIEK water | Zoals verwacht | Geslaagd |
 | S03 Huishouden met hond zonder voer | aandachtspunt en lagere voedseldekking | Zoals verwacht | Geslaagd |
