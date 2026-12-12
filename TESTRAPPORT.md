@@ -1,0 +1,33 @@
+# Testrapport DQ-72 v1.0
+
+Datum: 2026-12-12 · Resultaat: **27 van 27 tests geslaagd**
+
+| Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
+| --- | --- | --- | --- |
+| E01 Scores binnen 0–100, ondergrens ≤ bovengrens, volledigheid 0–1 | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E02 Effectieve gewichten tellen op tot 100%, ook na herverdeling | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E03 Monotonie: meer bevestigde voorraad verlaagt de score nooit | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E04 'Weet ik niet' levert nooit een hogere bevestigde score op dan een bekend antwoord | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E05 Niet van toepassing is neutraal: medische gegevens zonder afhankelijkheid veranderen niets | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E06 Kritieke signalen blijven zichtbaar, ongeacht de score | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E07 Reproduceerbaar: dezelfde invoer geeft exact dezelfde uitslag en audit trail | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E08 Prijzen en productgegevens beïnvloeden de score niet | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E09 Geen dubbele telling: een powerbank voor het hulpmiddel telt niet ook voor telefoons | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| E10 Volledigheid stijgt (of blijft gelijk) als een onzeker onderdeel wordt bevestigd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S01 Eenpersoonshuishouden, alles bevestigd voldoende | 100, volledig, geen signalen | Zoals verwacht | Geslaagd |
+| S02 Rekenvoorbeeld gezin 2+2 | bevestigd 37, mogelijk 50, volledigheid 83,5%, KRITIEK water | Zoals verwacht | Geslaagd |
+| S03 Huishouden met hond zonder voer | aandachtspunt en lagere voedseldekking | Zoals verwacht | Geslaagd |
+| S04 Hulpmiddel op stroom zonder back-up | KRITIEK, nooit label 'Voorbereid' | Zoals verwacht | Geslaagd |
+| S05 Alles 'weet ik niet' | bevestigd 0, voorlopig, signalen 'niet vastgesteld' | Zoals verwacht | Geslaagd |
+| S06 Medicijnen niet van toepassing | gewichten herverdeeld binnen gezondheid | Zoals verwacht | Geslaagd |
+| S07 Lege powerbank | telefoon niet aanwezig, geen punten | Zoals verwacht | Geslaagd |
+| S08 Barbecue binnen als verwarming | warmte 0 en KRITIEK | Zoals verwacht | Geslaagd |
+| S09 Regenton als drinkwaterbron | geen bevestigde dekking en KRITIEK | Zoals verwacht | Geslaagd |
+| S10 40 liter bij behoefte 36 | 100%, reserve 4 liter, geen extra punten | Zoals verwacht | Geslaagd |
+| S11 Eén powerbank voor hulpmiddel én telefoons | telefoons krijgen niets | Zoals verwacht | Geslaagd |
+| S12 Extreme invoer | geen fouten, score binnen 0–100 | Zoals verwacht | Geslaagd |
+| S13 Gekookt voedsel telt alleen met bevestigde kookvoorziening | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S14 Andere dranken tellen alleen in de mogelijke score, maximaal 25% | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S15 Gewichten tellen op tot 100% (categorieën en per categorie) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S16 Afronding: half naar boven | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| S17 Modelversie wordt vastgelegd; onbekende versie geeft een fout | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
