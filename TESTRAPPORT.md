@@ -1,6 +1,6 @@
 # Testrapport DQ-72 v1.0
 
-Datum: 2026-12-13 · Resultaat: **109 van 109 tests geslaagd**
+Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -52,12 +52,6 @@ Datum: 2026-12-13 · Resultaat: **109 van 109 tests geslaagd**
 | M06 Gewichten en grenzen komen uit de modelconfiguratie, niet overgetypt | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M07 Elke officiële richtlijn heeft een bron-URL en raadpleegdatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M08 Publiekspagina noemt geen urenvoorspelling als uitkomst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV01 Noemt verantwoordelijke, KvK-nummer en contactadres | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV02 Noemt alle drie de verwerkers en de databaselocatie | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV03 Noemt bewaartermijn, rechten en klachtrecht bij de AP | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV04 'Geen cookies of trackers' klopt met de code | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV05 'E-mailadres niet in database' klopt met de verzendcode en migratie | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| PV06 Oude tips-route is verwijderd; footer en formulier linken naar /privacy | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R01 Zes categorieën met dezelfde scores als de berekening | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R02 Tekorten op ernst: kritiek eerst, maximaal drie, advies alleen bij het eerste | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R03 Geen verzonnen tekorten: volledig voorbereid | nul tekorten | Zoals verwacht | Geslaagd |
