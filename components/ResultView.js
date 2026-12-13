@@ -11,8 +11,10 @@ const barColor = (s) => (s >= 80 ? "#2e7d32" : s >= 60 ? "#c9a400" : s >= 40 ? "
 // noodinformatie, daarna de pdf per e-mail en delen. Dezelfde samenvatting
 // (buildReport) wordt server-side gebruikt voor de pdf.
 // facts + token: nodig om de pdf te laten versturen (alleen bij een verse scan).
-export default function ResultView({ result, facts = null, token = null, saved = false, assessedAt = null }) {
+// medical: lokale medische check (alleen in het geheugen van deze pagina).
+export default function ResultView({ result, facts = null, token = null, saved = false, assessedAt = null, medical = null }) {
   const r = buildReport(result, { assessedAt });
+  const v11 = r.modelVersion !== "DQ-72 v1.0";
 
   return (
     <>
@@ -29,8 +31,13 @@ export default function ResultView({ result, facts = null, token = null, saved =
             {r.scorePossible > r.score ? <>Kan oplopen tot <strong>{r.scorePossible}</strong> als de onzekere onderdelen in orde blijken.</> : null}
           </p>
         )}
+        {medical?.criticalCount > 0 && (
+          <p className="result-critical" role="alert" style={{ marginTop: 12 }}>
+            <strong>Let op:</strong> er is ook een kritiek medisch aandachtspunt. Zie de medische check hieronder.
+          </p>
+        )}
         <p className="small">
-          {SCORE_NOTE} <a href="/methode">Zo berekenen we je score</a>.
+          {SCORE_NOTE}{v11 ? " Medische omstandigheden zijn niet meegenomen in deze score." : ""} <a href="/methode">Zo berekenen we je score</a>.
           {saved && assessedAt ? ` Beoordeeld op ${formatDate(assessedAt)}.` : ""}
         </p>
         {r.critical.length > 0 && (
@@ -40,6 +47,8 @@ export default function ResultView({ result, facts = null, token = null, saved =
           </div>
         )}
       </div>
+
+      {v11 && <MedicalCheck medical={medical} saved={saved} />}
 
       {/* B. Categorieën */}
       <div className="card">
@@ -55,9 +64,9 @@ export default function ResultView({ result, facts = null, token = null, saved =
       {/* C. Tekorten */}
       <div className="card">
         <h2 style={{ marginTop: 0 }}>
-          {r.shortages.length > 1 ? `Jouw ${r.shortages.length === 3 ? "drie" : "twee"} belangrijkste tekorten` : r.shortages.length === 1 ? "Jouw belangrijkste tekort" : "Jouw tekorten"}
+          {r.shortages.length > 1 ? `Jouw ${r.shortages.length === 3 ? "drie" : "twee"} belangrijkste niet-medische tekorten` : r.shortages.length === 1 ? "Jouw belangrijkste niet-medische tekort" : "Jouw niet-medische tekorten"}
         </h2>
-        {r.shortages.length === 0 && <p>Er zijn geen bevestigde tekorten gevonden. Goed bezig!</p>}
+        {r.shortages.length === 0 && <p>Er zijn geen bevestigde niet-medische tekorten gevonden.</p>}
         <ol className="result-shortages">
           {r.shortages.map((s) => (
             <li key={s.item}>
@@ -79,7 +88,7 @@ export default function ResultView({ result, facts = null, token = null, saved =
         ))}
       </div>
 
-      {facts && token ? <ReportForm facts={facts} token={token} /> : !saved && (
+      {facts && token ? <ReportForm facts={facts} token={token} modelVersion={r.modelVersion} /> : !saved && (
         <div className="card">
           <h2 style={{ marginTop: 0 }}>Ontvang jouw gratis uitslag als PDF</h2>
           <p className="small">Je uitslag kon niet worden opgeslagen, daardoor kunnen we de pdf nu niet versturen. Doe de scan later opnieuw.</p>
@@ -93,7 +102,42 @@ export default function ResultView({ result, facts = null, token = null, saved =
   );
 }
 
-function ReportForm({ facts, token }) {
+// Medische check: wordt uitsluitend in deze browser berekend en getoond.
+function MedicalCheck({ medical, saved }) {
+  const LEVEL_TEXT = { KRITIEK: "Kritiek", AANDACHTSPUNT: "Aandachtspunt", NIET_VASTGESTELD: "Niet vastgesteld" };
+  return (
+    <div className={`card medical-check${medical?.criticalCount > 0 ? " medical-critical" : ""}`}>
+      <h2 style={{ marginTop: 0 }}>Medische check</h2>
+      <p className="small">
+        Deze informatie wordt uitsluitend op jouw apparaat verwerkt en niet opgeslagen of per e-mail verstuurd.
+        Medische omstandigheden zijn niet meegenomen in de algemene score.
+      </p>
+      {saved || !medical ? (
+        <p>De medische check wordt niet bewaard en is daarom hier niet beschikbaar. Doe de scan opnieuw om hem te zien.</p>
+      ) : !medical.applicable ? (
+        <p>Je hebt aangegeven dat niemand in je huis afhankelijk is van dagelijkse medicijnen, een medisch hulpmiddel op stroom of bijzondere voeding.</p>
+      ) : medical.points.length === 0 ? (
+        <p>Op basis van je antwoorden zijn er geen medische aandachtspunten.</p>
+      ) : (
+        <ul className="medical-points">
+          {medical.points.map((p) => (
+            <li key={p.message} className={p.level === "KRITIEK" ? "is-critical" : ""}>
+              <span className="medical-level">{LEVEL_TEXT[p.level] || p.level}</span> {p.message}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!saved && medical && (
+        <p className="small" style={{ marginBottom: 0 }}>
+          Deze check verdwijnt als je de pagina sluit of ververst en kan daarna niet opnieuw worden opgevraagd. Hij staat
+          ook niet in de pdf.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ReportForm({ facts, token, modelVersion }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [state, setState] = useState({ status: "idle", message: "" });
@@ -108,7 +152,7 @@ function ReportForm({ facts, token }) {
       const res = await fetch("/api/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, token, facts, website }),
+        body: JSON.stringify({ modelVersion, email, token, facts, website }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) setState({ status: "done", message: `De pdf is verstuurd naar ${email}. Kijk ook in je map met ongewenste e-mail als je hem niet ziet.` });

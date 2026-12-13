@@ -19,7 +19,7 @@ export async function GET(request, { params }) {
     .eq("result_token", token)
     .maybeSingle();
 
-  if (error) console.error(error);
+  if (error) console.error("Uitslag ophalen mislukt:", error.code);
   if (error || !data) return notFound;
 
   return NextResponse.json(publicResult(data), {

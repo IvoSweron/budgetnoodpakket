@@ -15,7 +15,7 @@ for (const file of data.testResults) {
 const passed = data.numPassedTests;
 const total = data.numTotalTests;
 const date = new Date().toISOString().slice(0, 10);
-const md = `# Testrapport DQ-72 v1.0
+const md = `# Testrapport DQ-72 v1.1
 
 Datum: ${date} · Resultaat: **${passed} van ${total} tests geslaagd**
 

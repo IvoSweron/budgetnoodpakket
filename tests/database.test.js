@@ -69,7 +69,7 @@ describe("Database", () => {
     const pub = publicResult(row);
     expect(pub.scoreConfirmed).toBe(37);
     expect(pub.scorePossible).toBe(50);
-    expect(pub.modelVersion).toBe("DQ-72 v1.0");
+    expect(pub.modelVersion).toBe("DQ-72 v1.1");
     expect(pub).not.toHaveProperty("email");
   });
 
@@ -103,11 +103,11 @@ describe("Opslagregels", () => {
     expect(seen.size).toBe(1000);
   });
 
-  it("P02 Medische gegevens worden niet opgeslagen → geen afhankelijkheid, voorraad of signaal in de rij", () => {
+  it("P02 (v1.0) Medische gegevens worden niet opgeslagen → geen afhankelijkheid, voorraad of signaal in de rij", () => {
     const facts = volledigVoorbereid();
     facts.dependencies = { dailyMedication: true, poweredDevice: true };
     facts.medisch = { medicationDays: 1, deviceBackup: "geen" };
-    const result = computeResult(facts);
+    const result = computeResult(facts, "1.0");
     expect(result.flags.some((f) => f.item === "medisch")).toBe(true); // wel in de uitslag voor de gebruiker
     const record = buildScanRecord(facts, result);
     const text = JSON.stringify(record);

@@ -35,7 +35,7 @@ export default function MethodePage() {
       </p>
 
       <h2>Wat meten we?</h2>
-      <p>We kijken naar 19 onderdelen in 6 categorieën:</p>
+      <p>We kijken naar {Object.keys(model.items).length} onderdelen in 6 categorieën:</p>
       <ul>
         {Object.entries(model.categories).map(([k, c]) => (
           <li key={k}>
@@ -81,8 +81,18 @@ export default function MethodePage() {
       <h2>Kritieke tekorten</h2>
       <p>
         Sommige tekorten zijn zo belangrijk dat ze niet mogen verdwijnen achter een hoge score. Bijvoorbeeld minder dan
-        de helft van het geadviseerde drinkwater, geen voorraad van dagelijkse medicijnen, een medisch hulpmiddel zonder
-        stroom of een onveilige manier van verwarmen. Die zie je altijd bovenaan, gratis, met een eerste actie.
+        de helft van het geadviseerde drinkwater, te weinig eten of een onveilige manier van verwarmen. Die zie je altijd
+        bovenaan, gratis, met een eerste actie.
+      </p>
+
+      <h2>De medische check</h2>
+      <p>
+        Medicijnen, medische hulpmiddelen op stroom en bijzondere voeding (dieet of allergie) tellen niet mee in de
+        voorbereidingsscore. Je beantwoordt die vragen wel, maar ze worden alleen op je eigen apparaat beoordeeld, in een
+        aparte medische check bij je uitslag. Een kritiek medisch aandachtspunt, zoals minder dan 3 dagen dagelijkse
+        medicijnen of een medisch hulpmiddel zonder energievoorziening, zie je daar altijd duidelijk, ook als je score
+        hoog is. Deze antwoorden worden niet verstuurd, niet opgeslagen en niet in de pdf of e-mail opgenomen. Sluit je
+        de pagina, dan zijn ze weg en kunnen ze niet opnieuw worden opgevraagd.
       </p>
 
       <h2>Wat zijn officiële richtlijnen en wat zijn onze keuzes?</h2>
@@ -103,7 +113,8 @@ export default function MethodePage() {
 
       <h2>Privacy</h2>
       <p>
-        Antwoorden over medicijnen en medische hulpmiddelen gebruiken we alleen voor je uitslag. We slaan ze niet op.
+        Antwoorden over medicijnen, medische hulpmiddelen en bijzondere voeding verlaten je apparaat niet. Lees meer
+        in onze <a href="/privacy">privacyverklaring</a>.
       </p>
 
       <div className="card">

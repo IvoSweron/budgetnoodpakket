@@ -19,7 +19,7 @@ async function load(token) {
     .select("model_version, assessed_at, score_confirmed, score_possible, completeness, provisional, label, category_scores, critical_flags, uncertainties, audit")
     .eq("result_token", token)
     .maybeSingle();
-  if (error) console.error(error);
+  if (error) console.error("Uitslag ophalen mislukt:", error.code);
   return data ? publicResult(data) : null;
 }
 

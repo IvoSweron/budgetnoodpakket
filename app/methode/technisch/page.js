@@ -1,10 +1,11 @@
 import { computeResult, getModel } from "../../../lib/dq72";
 import { EXAMPLES } from "../../../lib/dq72/examples";
+import { localMedicalCheck } from "../../../lib/dq72/local-medical";
 import PrintButton from "../../../components/PrintButton";
 import { DISCLAIMER } from "../../../lib/dq72/disclaimer";
 
 export const metadata = {
-  title: "DQ-72 v1.0: Methodologie en scoringsmodel – Budget Noodpakket",
+  title: "DQ-72 v1.1: Methodologie en scoringsmodel – Budget Noodpakket",
   description: "Volledige technische beschrijving van het DQ-72-model achter de 72-uurs voorbereidingsscore: formules, gewichten, grenzen, bronnen en beperkingen.",
 };
 
@@ -44,7 +45,7 @@ const CATEGORY_RATIONALE = {
   water_voedsel: "Drinkwater en voedsel zijn bij uitval van nutsvoorzieningen het meest direct bepalend voor gezondheid; daarom het hoogste gewicht.",
   energie: "Licht, warmte en een bruikbare telefoon bepalen veiligheid en comfort, maar zijn minder direct dan water.",
   communicatie: "Zonder stroom en internet is een ontvanger de belangrijkste bron van officiële informatie.",
-  gezondheid: "Medicijnen, EHBO en hygiëne. Medische afhankelijkheid wordt daarnaast als kritiek tekort gesignaleerd.",
+  gezondheid: "EHBO en hygiëne. Medicijnen, medische hulpmiddelen en bijzondere voeding tellen sinds v1.1 niet meer mee; die worden in de lokale medische check beoordeeld.",
   geld: "Contant geld en documenten zijn nodig als pinnen niet werkt of bij evacuatie; minder direct dan water of warmte.",
   noodplan: "Afspraken en netwerk zijn belangrijk maar moeilijk te kwantificeren; daarom een bescheiden gewicht.",
 };
@@ -58,7 +59,7 @@ export default function TechnischPage() {
 
   return (
     <article>
-      <h1>DQ-72 v1.0: Methodologie en scoringsmodel</h1>
+      <h1>DQ-72 v1.1: Methodologie en scoringsmodel</h1>
       <p className="small">
         Modelversie {m.modelVersion} · Publieksnaam: {m.publicName} · Bronnen geraadpleegd op {CHECKED}
       </p>
@@ -96,8 +97,9 @@ export default function TechnischPage() {
         Het profiel bevat: aantal volwassenen, kinderen van 0–2, 3–12 en 13 jaar en ouder, aantal huisdieren, woningtype,
         kookvoorziening, auto, aantal telefoons dat bruikbaar moet blijven, bijzondere voeding, en of iemand afhankelijk
         is van dagelijkse medicijnen of een medisch hulpmiddel op stroom. Er wordt niet naar diagnoses of
-        medicijnnamen gevraagd: alleen de functionele afhankelijkheid is nodig. Medische antwoorden worden niet
-        opgeslagen.
+        medicijnnamen gevraagd: alleen de functionele afhankelijkheid is nodig. Sinds v1.1 blijven de antwoorden over
+        medicijnen, medische hulpmiddelen en bijzondere voeding uitsluitend op het apparaat van de gebruiker: ze worden
+        niet verstuurd, niet opgeslagen en tellen niet mee in de score (zie hoofdstuk 9).
       </p>
 
       <h2>4. Persoonlijke behoefteberekening</h2>
@@ -156,9 +158,7 @@ Reserve     = max(0, beschikbaar − nodig)   (getoond, levert geen punten op)`}
           ["Voedsel dat gekookt moet worden", "Kookvoorziening", "Telt alleen bevestigd met een bevestigde kookvoorziening"],
           ["Voedsel", "Babyvoeding, huisdiervoorraad", "Dekking = laagste van mensen, baby en huisdier"],
           ["Telefoon opladen", "Powerbank (lading), auto (brandstof, accu)", "Lading onbekend → niet gecontroleerd"],
-          ["Powerbank", "Medisch hulpmiddel", "Gaat eerst naar het hulpmiddel; telt dan niet voor telefoons (geen dubbele telling)"],
           ["Autoradio", "Auto (brandstof, accu)", "Alleen bevestigd als de auto bevestigd bruikbaar is"],
-          ["Medicijnen en hulpmiddel", "Beide", "Dekking = laagste van beide"],
           ["Drinkwater", "Andere dranken, zuivering", `Alleen in de mogelijke score, maximaal ${pct(dc.otherDrinksMaxShareOfWaterNeed.value)} van de behoefte`],
         ]}
       />
@@ -168,19 +168,30 @@ Reserve     = max(0, beschikbaar − nodig)   (getoond, levert geen punten op)`}
       </p>
 
       <h2>9. Kritieke tekorten</h2>
-      <p>Signalen staan los van de score en worden altijd getoond. Met een KRITIEK-signaal is het label nooit &quot;Voorbereid&quot;.</p>
+      <p>
+        Signalen staan los van de score en worden altijd getoond. Met een KRITIEK-signaal uit de score is het label nooit
+        &quot;Voorbereid&quot;. De medische signalen horen sinds v1.1 bij de lokale medische check (zie hieronder) en
+        hebben geen invloed op score of label.
+      </p>
       <T
         head={["Signaal", "KRITIEK als", "Herkomst grens"]}
         rows={[
           ["Drinkwater", `bevestigde dekking < ${pct(cr.drinkwaterCriticalBelow.value)}`, <Origin kind="ontwerpkeuze" key="o" />],
           ["Voedsel", `< ${cr.voedselCriticalBelowDays.value} dag bruikbaar voedsel`, <Origin kind="ontwerpkeuze" key="o" />],
           ["Babyvoeding", `< ${cr.babyFoodCriticalBelowDays.value} dagen`, <Origin kind="officieel" key="o" />],
-          ["Dagelijkse medicijnen", `< ${cr.medicationCriticalBelowDays.value} dagen`, <Origin kind="officieel" key="o" />],
-          ["Medisch hulpmiddel op stroom", "geen bruikbare energievoorziening", <Origin kind="ontwerpkeuze" key="o" />],
+          ["Dagelijkse medicijnen (lokale medische check)", `< ${cr.medicationCriticalBelowDays.value} dagen`, <Origin kind="officieel" key="o" />],
+          ["Medisch hulpmiddel op stroom (lokale medische check)", "geen bruikbare energievoorziening", <Origin kind="ontwerpkeuze" key="o" />],
           ["Warmte", "onveilige methode (barbecue, terrasverwarmer, houtskool of veel kaarsen binnen)", "Veiligheidsregel (brandweer, RIVM)"],
           ["Onveilige noodoplossing", "ongezuiverd regen-, vijver- of slootwater als drinkwater; barbecue binnen om te koken", "Veiligheidsregel (RIVM)"],
         ]}
       />
+      <h3>Lokale medische check (sinds v1.1)</h3>
+      <p>
+        Medicijnen, medische hulpmiddelen op stroom en bijzondere voeding (dieet of allergie) worden uitsluitend in de
+        browser van de gebruiker beoordeeld, met de bestaande regels en teksten uit v1.0. De uitkomst staat bij de
+        uitslag in een apart blok &quot;Medische check&quot; en wordt niet verstuurd, niet opgeslagen en niet in de pdf
+        of e-mail opgenomen. Een kritiek medisch aandachtspunt staat daar altijd zichtbaar, ook bij een hoge score.
+      </p>
       <p>
         Daarnaast: AANDACHTSPUNT (bijvoorbeeld minder dan 3 dagen huisdiervoorraad) en NIET VASTGESTELD (onvoldoende
         informatie). De grenzen zijn voorlopige ontwerpkeuzes; ze signaleren en voorspellen niets.
@@ -211,13 +222,14 @@ Volledigheid       = Σ gewicht van onderdelen met status 'bevestigd' of 'ontbre
 Afronding          = half naar boven, na afronding op 6 decimalen`}</pre>
 
       <h2>13. Rekenvoorbeelden</h2>
-      {examples.map(({ key, title, description, r }) => (
+      {examples.map(({ key, title, description, r, facts }) => (
         <div key={key} className="card">
           <h3 style={{ marginTop: 0 }}>{title}</h3>
           <p>{description}</p>
           <p>
             <strong>Bevestigde score: {r.scoreConfirmed}</strong> · mogelijk {r.scorePossible} · volledigheid {pct(r.completeness, 1)} · label {r.label.label}
             {r.criticalCount > 0 ? ` · ${r.criticalCount} kritiek tekort` : ""}
+            {localMedicalCheck(facts).criticalCount > 0 ? ` · lokale medische check: ${localMedicalCheck(facts).criticalCount} kritiek aandachtspunt` : ""}
           </p>
           <T
             head={["Categorie", "Bevestigd", "Mogelijk"]}
@@ -239,7 +251,7 @@ Afronding          = half naar boven, na afronding op 6 decimalen`}</pre>
 
       <h2>15. Niet-toepasselijke onderdelen</h2>
       <p>
-        Onderdelen die niet op het huishouden van toepassing zijn (geen medicijnen, geen telefoon die bruikbaar moet
+        Onderdelen die niet op het huishouden van toepassing zijn (bijvoorbeeld geen telefoon die bruikbaar moet
         blijven) vallen weg. Hun gewicht wordt naar verhouding verdeeld over de andere onderdelen in dezelfde categorie.
         Zo levert &quot;niet van toepassing&quot; geen strafpunten en geen bonuspunten op.
       </p>
@@ -266,7 +278,9 @@ Afronding          = half naar boven, na afronding op 6 decimalen`}</pre>
         <li>Ordinale onderdelen gebruiken een grove schaal (0 / 0,5 / 1).</li>
         <li>Voedsel wordt in dagen gemeten, zonder calorienorm; kwaliteit en houdbaarheid worden niet gecontroleerd.</li>
         <li>Batterijen voor radio en verlichting worden per onderdeel beoordeeld, niet als gedeelde voorraad.</li>
-        <li>Omdat medische gegevens niet worden opgeslagen, is een bewaarde score met medische afhankelijkheid later niet volledig na te rekenen uit de bewaarde gegevens.</li>
+        <li>Medische omstandigheden tellen sinds v1.1 niet mee in de score. Een hoge score zegt dus niets over medische voorbereiding; daarvoor is de lokale medische check.</li>
+        <li>De lokale medische check wordt niet bewaard. Na het sluiten van de pagina is die niet opnieuw op te vragen.</li>
+        <li>Bewaarde v1.0-uitslagen met een medische afhankelijkheid zijn niet volledig na te rekenen, omdat medische gegevens ook toen niet werden opgeslagen.</li>
         <li>De score is geen medisch advies en geen garantie voor veiligheid.</li>
       </ul>
 
@@ -292,8 +306,18 @@ Afronding          = half naar boven, na afronding op 6 decimalen`}</pre>
       </p>
       <T
         head={["Versie", "Datum", "Wijziging"]}
-        rows={[["DQ-72 v1.0", "12 december 2026", "Eerste versie. Vervangt de puntentelling en urenschatting van de scan v0.1."]]}
+        rows={[
+          ["DQ-72 v1.0", "12 december 2026", "Eerste versie. Vervangt de puntentelling en urenschatting van de scan v0.1."],
+          ["DQ-72 v1.1", "13 december 2026", "Medicijnen en hulpmiddelen (gewicht 0,50 binnen Gezondheid en hygiëne) tellen niet meer mee; EHBO en Hygiëne gaan van 0,25 naar 0,50. De powerbankregel voor medische hulpmiddelen en de begrenzing van het label door medische signalen vervallen. Reden: privacy. Medische en dieetgegevens worden alleen nog lokaal beoordeeld."],
+        ]}
       />
+
+      <p>
+        <strong>Oude scores.</strong> Uitslagen die met v1.0 zijn berekend, blijven v1.0-uitslagen: ze worden met hun eigen
+        versie getoond en niet herberekend. Voor huishoudens zonder medische afhankelijkheid geven v1.0 en v1.1 dezelfde
+        score, omdat het medische onderdeel dan al niet van toepassing was. Voor huishoudens met een medische
+        afhankelijkheid kan de score verschillen; vergelijk een v1.0- en v1.1-score daarom niet één op één.
+      </p>
 
       <h2>21. Validatiestatus</h2>
       <p>
