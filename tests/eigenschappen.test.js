@@ -3,7 +3,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { computeResult } from "../lib/dq72";
+import { computeResult as computeCurrent } from "../lib/dq72";
+// Regressietests voor DQ-72 v1.0.
+const computeResult = (f, v = "1.0") => computeCurrent(f, v);
 import { rng, willekeurigHuishouden } from "./helpers";
 
 const N = 2000;

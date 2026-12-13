@@ -25,11 +25,13 @@ describe("Methodologie", () => {
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 
-  it("M03 Voorbeeld 3 (hulpmiddel zonder back-up) → hoge score, KRITIEK, label niet 'Voorbereid'", () => {
+  it("M03 Voorbeeld 3 (hulpmiddel zonder back-up, v1.1) → hoge score zonder medisch; lokale check toont 1 KRITIEK", async () => {
+    const { localMedicalCheck } = await import("../lib/dq72/local-medical");
     const r = computeResult(EXAMPLES[2].facts);
+    expect(r.modelVersion).toBe("DQ-72 v1.1");
     expect(r.scoreConfirmed).toBeGreaterThanOrEqual(80);
-    expect(r.criticalCount).toBe(1);
-    expect(r.label.key).not.toBe("voorbereid");
+    expect(r.criticalCount).toBe(0);
+    expect(localMedicalCheck(EXAMPLES[2].facts).criticalCount).toBe(1);
   });
 
   it("M04 Uitslag en beide methodologiepagina's tonen dezelfde verplichte verantwoordingstekst", async () => {

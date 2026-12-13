@@ -1,6 +1,9 @@
 // Scenariotests: vaste invoer, vaste verwachte uitkomst.
 import { describe, it, expect } from "vitest";
-import { computeResult, getModel } from "../lib/dq72";
+import { computeResult as computeCurrent, getModel as getModelAny } from "../lib/dq72";
+// Regressietests voor DQ-72 v1.0 (blijft bestaan voor oude uitslagen en de lokale medische check).
+const computeResult = (f, v = "1.0") => computeCurrent(f, v);
+const getModel = (v = "1.0") => getModelAny(v);
 import { volledigVoorbereid, voorbeeldGezin } from "./helpers";
 
 const levels = (r) => r.flags.map((f) => `${f.level}:${f.item}`);

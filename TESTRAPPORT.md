@@ -1,6 +1,6 @@
-# Testrapport DQ-72 v1.0
+# Testrapport DQ-72 v1.1
 
-Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
+Datum: 2026-12-13 · Resultaat: **118 van 118 tests geslaagd**
 
 | Testscenario | Verwachte uitkomst | Werkelijke uitkomst | Status |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 | D07 RLS staat aan op alle tabellen | geen toegang vanuit de browser zonder policy | Zoals verwacht | Geslaagd |
 | D08 Prijzentabel weigert onzin | onbekende variant en negatieve prijs geven een fout | Zoals verwacht | Geslaagd |
 | P01 Privélink is lang en willekeurig | 32 tekens, nooit twee keer dezelfde | Zoals verwacht | Geslaagd |
-| P02 Medische gegevens worden niet opgeslagen | geen afhankelijkheid, voorraad of signaal in de rij | Zoals verwacht | Geslaagd |
+| P02 (v1.0) Medische gegevens worden niet opgeslagen | geen afhankelijkheid, voorraad of signaal in de rij | Zoals verwacht | Geslaagd |
 | P03 Geen urenclaim in nieuwe scans | kolom 'hours' wordt niet gevuld | Zoals verwacht | Geslaagd |
 | E01 Scores binnen 0–100, ondergrens ≤ bovengrens, volledigheid 0–1 | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | E02 Effectieve gewichten tellen op tot 100%, ook na herverdeling | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
@@ -46,12 +46,34 @@ Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 | L12 Lokale opzoeklogica slaat niets op (bewaard voor het betaalde rapport) | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M01 Voorbeeld 1 (alleenstaand, alles op orde) | score 100, geen signalen | Zoals verwacht | Geslaagd |
 | M02 Voorbeeld 2 (gezin) | zelfde uitkomst als het rekenvoorbeeld in de tests: 37 / 50 | Zoals verwacht | Geslaagd |
-| M03 Voorbeeld 3 (hulpmiddel zonder back-up) | hoge score, KRITIEK, label niet 'Voorbereid' | Zoals verwacht | Geslaagd |
+| M03 Voorbeeld 3 (hulpmiddel zonder back-up, v1.1) | hoge score zonder medisch; lokale check toont 1 KRITIEK | Zoals verwacht | Geslaagd |
 | M04 Uitslag en beide methodologiepagina's tonen dezelfde verplichte verantwoordingstekst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M05 Technische methodologie heeft alle 21 hoofdstukken | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M06 Gewichten en grenzen komen uit de modelconfiguratie, niet overgetypt | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M07 Elke officiële richtlijn heeft een bron-URL en raadpleegdatum | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | M08 Publiekspagina noemt geen urenvoorspelling als uitkomst | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
+| T01 Scan zonder medische afhankelijkheid | v1.1-score gelijk aan v1.0 voor 2000 huishoudens | Zoals verwacht | Geslaagd |
+| T02 Scan met medische afhankelijkheid | serverdeel bevat niets medisch, score gelijk met of zonder lokale velden | Zoals verwacht | Geslaagd |
+| T03 Kritiek medisch tekort | alleen lokaal KRITIEK zichtbaar; score en server weten van niets | Zoals verwacht | Geslaagd |
+| T04 Dieet- en allergiegegevens | alleen lokaal; server weigert ze; lokale check toont aandachtspunt | Zoals verwacht | Geslaagd |
+| T05 Algemene scoreberekening v1.1 | gewichten tellen op tot 1, score 0–100, reproduceerbaar, n.v.t. neutraal | Zoals verwacht | Geslaagd |
+| T06 Categoriescores | Gezondheid en hygiëne = EHBO 50% + hygiëne 50% | Zoals verwacht | Geslaagd |
+| T07 PDF-generatie | precies één A4 voor slechtste geval en 300 willekeurige huishoudens | Zoals verwacht | Geslaagd |
+| T08 PDF zonder medische informatie | alleen de vaste privacyzin; e-mail, onderwerp, bestandsnaam en metadata schoon | Zoals verwacht | Geslaagd |
+| T09 E-mail via AhaSend | API v2, Bearer-sleutel, idempotency, pdf als base64-bijlage, afzender info@ | Zoals verwacht | Geslaagd |
+| T10 AhaSend sandbox | sandbox: true; geweigerd bericht | Zoals verwacht | Geslaagd |
+| T11 Ongeldige API-invoer | geweigerd: kapotte JSON, te groot (8 KB), verkeerde typen, verouderde modelversie | Zoals verwacht | Geslaagd |
+| T12 Oude v0.1-verzoeken | geweigerd en niets opgeslagen; /api/lead bestaat niet meer | Zoals verwacht | Geslaagd |
+| T13 Onbekende JSON-velden | geweigerd op elk niveau, ook medische velden | Zoals verwacht | Geslaagd |
+| T14 Rate limiting | 31e scan per IP per uur en 6e pdf-aanvraag geweigerd; ander IP en daglimiet werken | Zoals verwacht | Geslaagd |
+| T15 Dubbele verzending | zelfde adres twee keer: één e-mail, tweede keer 'al verstuurd' | Zoals verwacht | Geslaagd |
+| T16 HMAC-pseudonimisering | geen IP of e-mailadres opgeslagen; sleutel nodig; andere sleutel geeft andere waarde | Zoals verwacht | Geslaagd |
+| T17 Automatische verwijdering na 24 uur | oude gebeurtenissen weg (app én databasetaak), recente blijven | Zoals verwacht | Geslaagd |
+| T18 Toegang via privéresultaatcodes | 192 bits willekeur, geen medische velden of e-mail in de opgeslagen of gedeelde uitslag | Zoals verwacht | Geslaagd |
+| T20 Bestaande scanfunctionaliteit | 1000 echte vragenroutes: geldig, opgeslagen, zelfde score via privélink, niets medisch verstuurd | Zoals verwacht | Geslaagd |
+| T21 Browsercode verstuurt alleen servergegevens | scanpagina en pdf-formulier sturen geen lokale velden; geen browseropslag | Zoals verwacht | Geslaagd |
+| T22 Migraties 003–005 | alleen toevoegend; geen IP- of e-mailkolom; alleen service_role krijgt rechten | Zoals verwacht | Geslaagd |
+| T23 Logging | geen foutobjecten, e-mailadressen of antwoorden in serverlogs | Zoals verwacht | Geslaagd |
 | R01 Zes categorieën met dezelfde scores als de berekening | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R02 Tekorten op ernst: kritiek eerst, maximaal drie, advies alleen bij het eerste | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R03 Geen verzonnen tekorten: volledig voorbereid | nul tekorten | Zoals verwacht | Geslaagd |
@@ -60,13 +82,6 @@ Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 | R06 Pdf past op één A4 voor 500 willekeurige huishoudens | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R07 Uitslagpagina bevat geen tips-inschrijving, printknop, postcode of noodkaart | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | R08 Delen bevat alleen de link naar de scan, geen score | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| E01 Geldige aanvraag | één e-mail met pdf-bijlage en idempotency-sleutel | Zoals verwacht | Geslaagd |
-| E02 Tweede aanvraag naar hetzelfde adres | geen tweede e-mail | Zoals verwacht | Geslaagd |
-| E03 Maximaal drie adressen per scan | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| E04 Resend faalt | nette foutmelding, claim vrijgegeven, opnieuw proberen kan | Zoals verwacht | Geslaagd |
-| E05 Gemanipuleerde antwoorden (andere score dan opgeslagen) | geweigerd | Zoals verwacht | Geslaagd |
-| E06 Ongeldig adres, onbekende code, verlopen scan, honeypot en geen sleutel | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
-| E07 Migratie 003 is alleen toevoegend en slaat geen e-mailadres op | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | S01 Eenpersoonshuishouden, alles bevestigd voldoende | 100, volledig, geen signalen | Zoals verwacht | Geslaagd |
 | S02 Rekenvoorbeeld gezin 2+2 | bevestigd 37, mogelijk 50, volledigheid 83,5%, KRITIEK water | Zoals verwacht | Geslaagd |
 | S03 Huishouden met hond zonder voer | aandachtspunt en lagere voedseldekking | Zoals verwacht | Geslaagd |
@@ -88,14 +103,14 @@ Datum: 2026-12-12 · Resultaat: **103 van 103 tests geslaagd**
 | U01 Drie belangrijkste tekorten voor het voorbeeldgezin | drinkwater met 24 liter tekort bovenaan | Zoals verwacht | Geslaagd |
 | U02 Onzekere onderdelen staan niet bij de tekorten | alleen bevestigde of ontbrekende onderdelen | Zoals verwacht | Geslaagd |
 | U03 Volledig voorbereid | geen tekorten | Zoals verwacht | Geslaagd |
-| U04 Berekeningstoelichting | 6 categorieën, 19 onderdelen, bijdragen tellen op tot de score | Zoals verwacht | Geslaagd |
-| U05 Bewaarde uitslag (privélink) | toelichting werkt, medisch onderdeel gemarkeerd als niet opgeslagen | Zoals verwacht | Geslaagd |
+| U04 Berekeningstoelichting (v1.1) | 6 categorieën, 18 onderdelen, bijdragen tellen op tot de score | Zoals verwacht | Geslaagd |
+| U05 Oude v1.0-uitslag (privélink) | toelichting werkt, medisch onderdeel gemarkeerd als niet opgeslagen | Zoals verwacht | Geslaagd |
 | U06 Bedragen netjes geformatteerd | euro's en liters in het Nederlands | Zoals verwacht | Geslaagd |
 | U07 Privélinkpagina wordt niet geïndexeerd | robots noindex | Zoals verwacht | Geslaagd |
 | U08 Geen belofte van e-mail die nog niet wordt verstuurd | Regel geldt voor alle 2.000 testhuishoudens | Zoals verwacht | Geslaagd |
 | U09 Niet van toepassing | geen dekking of gewicht getoond | Zoals verwacht | Geslaagd |
 | U10 Percentages met komma | 35,7% | Zoals verwacht | Geslaagd |
-| U11 Medicijnen | geen verwarrende 'aanwezig: onbekend' | Zoals verwacht | Geslaagd |
+| U11 Medicijnen in een oude v1.0-uitslag | geen verwarrende 'aanwezig: onbekend' | Zoals verwacht | Geslaagd |
 | V01 Beste antwoorden overal | route klaar, score 100, geen signalen | Zoals verwacht | Geslaagd |
 | V02 Water: 'ja, 36 liter' en 'nee | 36 liter ingevuld' | Zoals verwacht | Geslaagd |
 | V03 Contant geld: 'ja' en 'nee | €200 ingevuld' | Zoals verwacht | Geslaagd |

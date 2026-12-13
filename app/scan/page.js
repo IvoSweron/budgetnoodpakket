@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { nextStep, viewStep, walk, answersToFacts, EMPTY_HOUSEHOLD } from "../../lib/dq72/flow";
-import { computeResult } from "../../lib/dq72";
+import { computeResult, getModel } from "../../lib/dq72";
+import { splitFacts } from "../../lib/dq72/split";
+import { localMedicalCheck } from "../../lib/dq72/local-medical";
 import ResultView from "../../components/ResultView";
 
 export default function ScanPage() {
@@ -16,19 +18,26 @@ export default function ScanPage() {
   );
   const { visible } = useMemo(() => walk(answers), [answers]);
 
+  // Privacy (DQ-72 v1.1): medische en dieetantwoorden blijven in het
+  // werkgeheugen van deze pagina. Ze worden nooit verstuurd en niet in
+  // localStorage, sessionStorage of cookies bewaard. Sluit of ververs de
+  // gebruiker de pagina, dan zijn ze weg.
   async function finish(finalAnswers) {
-    const facts = answersToFacts(finalAnswers);
-    const local = computeResult(facts);
-    setDone({ result: local, id: null, token: null, facts });
+    const { serverFacts } = splitFacts(answersToFacts(finalAnswers));
+    const medical = localMedicalCheck(answersToFacts(finalAnswers));
+    const local = computeResult(serverFacts);
+    setDone({ result: local, id: null, token: null, facts: serverFacts, medical });
     window.scrollTo({ top: 0, behavior: "smooth" });
     try {
       const res = await fetch("/api/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ facts }),
+        body: JSON.stringify({ modelVersion: getModel().modelVersion, facts: serverFacts }),
       });
-      const data = await res.json();
-      setDone({ result: data.result || local, id: data.id || null, token: data.token || null, facts });
+      const data = await res.json().catch(() => ({}));
+      // De server rekent met precies dezelfde gegevens; bij een verschil geldt
+      // de lokale berekening niet als betrouwbaarder, dus tonen we die van de server.
+      setDone({ result: data.result || local, id: data.id || null, token: data.token || null, facts: serverFacts, medical });
     } catch {
       // Opslaan mislukt: de uitslag werkt gewoon.
     }
@@ -48,7 +57,7 @@ export default function ScanPage() {
     if (prev) setCursor(prev);
   }
 
-  if (done) return <ResultView result={done.result} facts={done.facts} token={done.token} />;
+  if (done) return <ResultView result={done.result} facts={done.facts} token={done.token} medical={done.medical} />;
   if (!current) return null;
 
   const position = visible.indexOf(current.step.id) + 1;

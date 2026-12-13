@@ -26,22 +26,22 @@ describe("Uitslag", () => {
     expect(topShortages(computeResult(volledigVoorbereid()))).toHaveLength(0);
   });
 
-  it("U04 Berekeningstoelichting → 6 categorieën, 19 onderdelen, bijdragen tellen op tot de score", () => {
+  it("U04 Berekeningstoelichting (v1.1) → 6 categorieën, 18 onderdelen, bijdragen tellen op tot de score", () => {
     const r = computeResult(voorbeeldGezin());
     const groups = explanation(r);
     expect(groups).toHaveLength(6);
-    expect(groups.reduce((s, g) => s + g.rows.length, 0)).toBe(19);
+    expect(groups.reduce((s, g) => s + g.rows.length, 0)).toBe(18);
     expect(Math.round(contributionTotal(r))).toBe(r.scoreConfirmed);
     const water = groups.find((g) => g.key === "water_voedsel").rows.find((x) => x.item === "drinkwater");
     expect(water.need).toBe("36 liter");
     expect(water.guideline.origin).toBe("officieel");
   });
 
-  it("U05 Bewaarde uitslag (privélink) → toelichting werkt, medisch onderdeel gemarkeerd als niet opgeslagen", () => {
+  it("U05 Oude v1.0-uitslag (privélink) → toelichting werkt, medisch onderdeel gemarkeerd als niet opgeslagen", () => {
     const f = volledigVoorbereid();
     f.dependencies = { dailyMedication: true };
     f.medisch = { medicationDays: 3 };
-    const r = computeResult(f);
+    const r = computeResult(f, "1.0");
     const rec = buildScanRecord(f, r, "B".repeat(32));
     const saved = publicResult({ ...rec, completeness: String(rec.completeness) });
     const med = explanation(saved).find((g) => g.key === "gezondheid").rows.find((x) => x.item === "medisch");
@@ -83,11 +83,11 @@ describe("Uitslag (weergave)", () => {
     expect(row.weightInCategory).toBe("35,7%");
   });
 
-  it("U11 Medicijnen → geen verwarrende 'aanwezig: onbekend'", () => {
+  it("U11 Medicijnen in een oude v1.0-uitslag → geen verwarrende 'aanwezig: onbekend'", () => {
     const f = volledigVoorbereid();
     f.dependencies = { dailyMedication: true };
     f.medisch = { medicationDays: 3 };
-    const row = explanation(computeResult(f)).find((g) => g.key === "gezondheid").rows.find((x) => x.item === "medisch");
+    const row = explanation(computeResult(f, "1.0")).find((g) => g.key === "gezondheid").rows.find((x) => x.item === "medisch");
     expect(row.need).toBeNull();
   });
 });
