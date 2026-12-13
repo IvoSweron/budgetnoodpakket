@@ -141,7 +141,7 @@ function ReportForm({ facts, token }) {
       )}
       <p className="small">
         We gebruiken je e-mailadres alleen om deze pdf te versturen. We sturen je geen nieuwsbrieven en slaan je
-        adres niet op in onze database. De e-mail wordt verstuurd via de dienst Resend. Lees meer in onze{" "}
+        adres niet op in onze database. Medische antwoorden staan niet in de pdf. Lees meer in onze{" "}
         <a href="/privacy">privacyverklaring</a>.
       </p>
     </div>

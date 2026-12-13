@@ -1,94 +1,129 @@
-// Privacyverklaring. Beschrijft wat de site technisch werkelijk doet.
-// Bij elke wijziging aan gegevensverwerking: deze pagina bijwerken en de
-// versie en datum verhogen.
+// Privacyverklaring. Beschrijft wat de site technisch werkelijk doet
+// (vanaf DQ-72 v1.1, PR #11). Bij elke wijziging aan gegevensverwerking:
+// deze pagina bijwerken en versie en datum verhogen.
+//
+// De e-mailaanbieder volgt de instelling EMAIL_PROVIDER (bij het bouwen van
+// de site), zodat alleen de aanbieder wordt genoemd die echt wordt gebruikt.
 
 export const metadata = {
   title: "Privacyverklaring – Budget Noodpakket",
-  description: "Welke gegevens Budget Noodpakket verwerkt, waarom, hoe lang en wat je rechten zijn.",
+  description: "Welke gegevens Budget Noodpakket verwerkt, waarom, waar, hoe lang en wat je rechten zijn.",
 };
 
-const VERSIE = "1.0";
+const VERSIE = "1.1";
 const DATUM = "13 december 2026";
 const EMAIL = "info@budgetnoodpakket.nl";
 
+const PROVIDERS = {
+  resend: {
+    name: "Resend",
+    text: "verstuurt de pdf per e-mail, vanuit de EU-regio (Ierland). Resend is een Amerikaans bedrijf en is gecertificeerd onder het EU-VS Data Privacy Framework. Resend bewaart verzendgegevens, zoals je e-mailadres en het tijdstip, volgens zijn eigen bewaartermijnen.",
+  },
+  ahasend: {
+    name: "AhaSend",
+    text: "verstuurt de pdf per e-mail. AhaSend B.V. bewaart berichtgegevens in de EU. Verzendgegevens, zoals je e-mailadres en het tijdstip, worden daar maximaal 7 dagen bewaard.",
+  },
+};
+
 export default function PrivacyPage() {
+  const provider = PROVIDERS[(process.env.EMAIL_PROVIDER || "resend").toLowerCase()] || PROVIDERS.resend;
   return (
     <article className="privacy">
       <h1>Privacyverklaring</h1>
       <p className="small">Versie {VERSIE}, {DATUM}</p>
 
       <p>
-        Budget Noodpakket helpt huishoudens ontdekken hoe goed ze zijn voorbereid op een noodsituatie. Wij gaan
-        zorgvuldig om met je gegevens en verwerken zo weinig mogelijk. In deze verklaring lees je welke gegevens we
-        verwerken, waarom, hoe lang we ze bewaren en welke rechten je hebt.
+        Budget Noodpakket helpt huishoudens ontdekken hoe goed ze zijn voorbereid op een noodsituatie. Wij verwerken zo
+        weinig mogelijk gegevens. Hieronder lees je welke gegevens we verwerken, waar, waarom, hoe lang en welke rechten
+        je hebt.
       </p>
 
       <h2>Wie is verantwoordelijk?</h2>
       <p>
         Budget Noodpakket (budgetnoodpakket.nl) is een initiatief van DQ Compass, ingeschreven bij de Kamer van
-        Koophandel onder nummer 42179271. DQ Compass is verantwoordelijk voor de verwerking van persoonsgegevens
-        via deze website.
+        Koophandel onder nummer 42179271. DQ Compass is verantwoordelijk voor de verwerking van persoonsgegevens via
+        deze website. Vragen of verzoeken over privacy stuur je naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
-      <p>Vragen of verzoeken over privacy kun je sturen naar <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 
       <h2>Kort samengevat</h2>
       <ul>
-        <li>De scan is anoniem: we vragen niet naar je naam en je hebt geen account nodig.</li>
-        <li>Antwoorden over medicijnen en medische hulpmiddelen gebruiken we alleen om je score te berekenen. We slaan ze niet op.</li>
-        <li>Je e-mailadres gebruiken we alleen om de pdf te versturen die je zelf aanvraagt. We slaan het niet op in onze database en sturen je geen nieuwsbrieven.</li>
+        <li>De scan is anoniem: geen naam, geen account.</li>
+        <li>
+          Antwoorden over medicijnen, medische hulpmiddelen en bijzondere voeding (dieet of allergie) blijven op je eigen
+          apparaat. Ze worden niet naar ons verstuurd, niet opgeslagen en niet in de pdf of e-mail opgenomen.
+        </li>
+        <li>Je e-mailadres gebruiken we alleen om de pdf te versturen die je zelf aanvraagt. Geen nieuwsbrieven.</li>
         <li>We gebruiken geen cookies, geen Google Analytics en geen andere trackers.</li>
-        <li>We verkopen je gegevens nooit.</li>
+        <li>Een deel van de verwerking vindt buiten de EU plaats (zie &quot;Waar worden gegevens verwerkt?&quot;).</li>
       </ul>
 
       <h2>Welke gegevens verwerken we, en waarom?</h2>
 
-      <h3>1. Je antwoorden en je uitslag</h3>
+      <h3>1. Gegevens die alleen op je apparaat blijven</h3>
       <p>
-        Als je de scan doet, slaan we je antwoorden en je berekende uitslag op, zonder naam of e-mailadres. Uit je
-        antwoorden halen we vooraf alles weg wat over medicijnen of medische hulpmiddelen gaat. We gebruiken de
-        opgeslagen gegevens om je uitslag te tonen, om je de pdf te kunnen sturen en om het rekenmodel te verbeteren
-        met geanonimiseerde totalen.
+        Je antwoorden over dagelijkse medicijnen, een medisch hulpmiddel op stroom en bijzondere voeding worden alleen
+        in je browser gebruikt voor de &quot;Medische check&quot; bij je uitslag. Ze worden niet verstuurd en niet
+        opgeslagen, ook niet in je browser (geen cookies of lokale opslag). Sluit of ververs je de pagina, dan zijn ze
+        weg; wij kunnen ze daarna ook niet terughalen. Deze antwoorden tellen niet mee in de voorbereidingsscore.
+      </p>
+
+      <h3>2. Je overige antwoorden en je uitslag</h3>
+      <p>
+        De andere antwoorden (zoals de samenstelling van je huishouden, je voorraden en voorzieningen) sturen we naar onze
+        server. Die berekent je score en slaat antwoorden en uitslag op, zonder naam of e-mailadres, samen met een
+        willekeurige, geheime code. We gebruiken deze gegevens om je uitslag te tonen, je de pdf te kunnen sturen en het
+        rekenmodel te verbeteren met totalen.
+      </p>
+      <p className="small">Grondslag: gerechtvaardigd belang. Bewaartermijn: uiterlijk 24 maanden na de scan.</p>
+
+      <h3>3. Je e-mailadres, als je de pdf aanvraagt</h3>
+      <p>
+        We gebruiken je e-mailadres alleen om die ene e-mail met de pdf te versturen. De pdf bevat je score, je scores per
+        onderdeel, je belangrijkste niet-medische tekorten en landelijke noodinformatie; geen medische gegevens. In onze
+        database bewaren we je e-mailadres niet. We bewaren alleen een versleutelde code (HMAC) van je e-mailadres en de
+        scan, zodat dezelfde pdf niet twee keer naar hetzelfde adres gaat. Die code is zonder onze geheime sleutel niet
+        terug te rekenen, maar geldt wel als gepseudonimiseerd persoonsgegeven.
       </p>
       <p className="small">
-        Grondslag: gerechtvaardigd belang (een werkende scan en verbetering ervan). Bewaartermijn: uiterlijk 24
-        maanden na de scan, daarna verwijderen we de gegevens.
+        Grondslag: het uitvoeren van je eigen verzoek. Bewaartermijn van de code: zolang de scan wordt bewaard, uiterlijk
+        24 maanden.
       </p>
 
-      <h3>2. Je e-mailadres, als je de pdf aanvraagt</h3>
+      <h3>4. Misbruikpreventie</h3>
       <p>
-        Vraag je je uitslag als pdf aan, dan gebruiken we je e-mailadres alleen om die ene e-mail te versturen. In
-        onze database bewaren we je e-mailadres niet. We bewaren alleen een onherleidbare code (een hash), zodat
-        dezelfde pdf niet twee keer naar hetzelfde adres wordt gestuurd. De e-mail wordt verstuurd via Resend
-        (zie hieronder). Resend bewaart verzendgegevens, zoals het adres en het tijdstip van verzending, volgens
-        zijn eigen bewaartermijnen.
+        Om te voorkomen dat de scan of de e-mailfunctie wordt misbruikt, beperken we het aantal scans en pdf-aanvragen per
+        internetverbinding. Daarvoor slaan we geen IP-adres op, maar alleen een versleutelde code (HMAC) ervan, met het
+        tijdstip. Ook dit is een gepseudonimiseerd persoonsgegeven. Deze codes worden na uiterlijk 24 uur automatisch
+        verwijderd.
       </p>
-      <p className="small">
-        Grondslag: uitvoering van de dienst die je zelf aanvraagt. Bewaartermijn van de hash: zolang de scan bewaard
-        blijft, uiterlijk 24 maanden.
-      </p>
+      <p className="small">Grondslag: gerechtvaardigd belang (een veilige, betrouwbare dienst). Bewaartermijn: maximaal 24 uur.</p>
 
-      <h3>3. Technische gegevens</h3>
+      <h3>5. Technische gegevens</h3>
       <p>
-        Bij elk bezoek verwerkt onze hostingpartij technische gegevens, zoals je IP-adres en het type browser. Dat is
-        nodig om de website te laten werken en te beveiligen. Wij slaan je IP-adres niet op in onze database.
-        De logboeken van de serverfuncties worden na 24 uur verwijderd.
+        Bij elk bezoek verwerkt onze hostingpartij technische gegevens zoals je IP-adres en browsertype, om de website te
+        laten werken en te beveiligen. De logboeken van onze serverfuncties bevatten geen antwoorden of e-mailadressen
+        en worden na 24 uur verwijderd.
       </p>
-      <p className="small">Grondslag: gerechtvaardigd belang (een veilige, werkende website).</p>
+      <p className="small">Grondslag: gerechtvaardigd belang.</p>
 
-      <h2>Met wie delen we gegevens?</h2>
-      <p>We werken met drie dienstverleners (verwerkers). Zij verwerken gegevens alleen in onze opdracht:</p>
+      <h2>Waar worden gegevens verwerkt?</h2>
       <ul>
-        <li><strong>Supabase</strong>: database met de scans. Onze database staat in Frankfurt (Duitsland), binnen de EU.</li>
         <li>
-          <strong>Netlify</strong>: hosting van de website. Netlify is een Amerikaans bedrijf. Voor doorgifte van gegevens
-          buiten de EU gelden de standaardcontractbepalingen van de Europese Commissie.
+          <strong>Netlify</strong> (hosting en serverfuncties). De serverfuncties, die je antwoorden en e-mailadres
+          verwerken, draaien in <strong>Ohio, Verenigde Staten</strong>. De pagina&apos;s worden via het wereldwijde
+          netwerk van Netlify geleverd. Netlify is een Amerikaans bedrijf; voor de doorgifte buiten de EU gelden de
+          standaardcontractbepalingen van de Europese Commissie.
         </li>
         <li>
-          <strong>Resend</strong>: verzending van de pdf per e-mail, vanuit de EU-regio (Ierland). Resend is een Amerikaans
-          bedrijf en is gecertificeerd onder het EU-VS Data Privacy Framework.
+          <strong>Supabase</strong> (database): <strong>Frankfurt, Duitsland</strong>. Hier staan de scans, de
+          versleutelde e-mailcodes en de tijdelijke codes voor misbruikpreventie.
         </li>
+        <li><strong>{provider.name}</strong> {provider.text}</li>
       </ul>
-      <p>We delen geen gegevens met andere partijen, tenzij de wet ons daartoe verplicht.</p>
+      <p>
+        Je gegevens worden dus niet uitsluitend binnen de EU verwerkt. We delen geen gegevens met andere partijen, tenzij
+        de wet ons daartoe verplicht. We verkopen je gegevens nooit.
+      </p>
 
       <h2>Cookies</h2>
       <p>
@@ -98,20 +133,20 @@ export default function PrivacyPage() {
 
       <h2>Beveiliging</h2>
       <p>
-        We nemen passende maatregelen om je gegevens te beschermen. Verbindingen zijn versleuteld (https). De
-        database is alleen bereikbaar voor onze eigen server. Persoonlijke uitslagen zijn niet te vinden via
-        voorspelbare links.
+        Verbindingen zijn versleuteld (https). De database is alleen bereikbaar voor onze eigen server. Persoonlijke
+        uitslagen zijn niet te vinden via voorspelbare links. Wat de server ontvangt, wordt streng gecontroleerd:
+        onbekende of medische gegevens worden geweigerd.
       </p>
 
       <h2>Je rechten</h2>
       <p>
-        Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten
-        beperken, bezwaar te maken en je gegevens over te laten dragen. Stuur je verzoek naar{" "}
+        Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten beperken,
+        bezwaar te maken en je gegevens over te laten dragen. Stuur je verzoek naar{" "}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reageren binnen een maand.
       </p>
       <p>
-        Omdat de scan anoniem is, kunnen we je uitslag alleen terugvinden als je ons de persoonlijke link of code
-        van je uitslag stuurt, als je die hebt.
+        Omdat de scan anoniem is, kunnen we je uitslag alleen terugvinden als je ons de persoonlijke link of code van je
+        uitslag stuurt, als je die hebt. Gegevens die alleen op je apparaat zijn gebruikt, hebben wij nooit ontvangen.
       </p>
       <p>
         Ben je niet tevreden over hoe wij met je gegevens omgaan? Dan kun je een klacht indienen bij de{" "}
@@ -120,14 +155,14 @@ export default function PrivacyPage() {
 
       <h2>Datalekken</h2>
       <p>
-        Gaat er onverhoopt iets mis met je gegevens, dan handelen we dat af volgens de AVG. Waar dat verplicht is,
-        melden we het aan de Autoriteit Persoonsgegevens en aan de mensen om wie het gaat.
+        Gaat er onverhoopt iets mis met je gegevens, dan handelen we dat af volgens de AVG. Waar dat verplicht is, melden
+        we het aan de Autoriteit Persoonsgegevens en aan de mensen om wie het gaat.
       </p>
 
       <h2>Wijzigingen</h2>
       <p>
-        Verandert er iets aan hoe we gegevens verwerken, dan passen we deze verklaring aan. Bovenaan staan altijd de
-        versie en de datum.
+        Verandert er iets aan hoe we gegevens verwerken, dan passen we deze verklaring aan. Bovenaan staan altijd de versie
+        en de datum.
       </p>
     </article>
   );

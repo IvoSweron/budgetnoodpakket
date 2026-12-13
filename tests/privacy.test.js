@@ -22,8 +22,18 @@ describe("Privacyverklaring", () => {
     expect(flat).toContain("info@budgetnoodpakket.nl");
   });
 
-  it("PV02 Noemt alle drie de verwerkers en de databaselocatie", () => {
-    for (const w of ["Supabase", "Netlify", "Resend", "Frankfurt"]) expect(flat).toContain(w);
+  it("PV02 Noemt verwerkers en locaties → Netlify in Ohio (VS), Supabase in Frankfurt, actieve e-mailaanbieder", () => {
+    for (const w of ["Supabase", "Netlify", "Frankfurt", "Ohio, Verenigde Staten", "Resend", "AhaSend"]) expect(flat).toContain(w);
+    expect(flat).toContain("niet uitsluitend binnen de EU");
+    expect(flat).not.toMatch(/alle verwerking (vindt )?(plaats )?(binnen|in) de EU/i);
+  });
+
+  it("PV07 Beschrijft lokale medische gegevens, HMAC-misbruikpreventie en bewaartermijn van 24 uur", () => {
+    expect(flat).toMatch(/medicijnen, medische hulpmiddelen en bijzondere voeding/);
+    expect(flat).toMatch(/blijven op je eigen apparaat/);
+    expect(flat).toMatch(/HMAC/);
+    expect(flat).toMatch(/na uiterlijk 24 uur automatisch verwijderd/);
+    expect(flat).toMatch(/gepseudonimiseerd persoonsgegeven/);
   });
 
   it("PV03 Noemt bewaartermijn, rechten en klachtrecht bij de AP", () => {
@@ -42,6 +52,7 @@ describe("Privacyverklaring", () => {
   it("PV05 'E-mailadres niet in database' klopt met de verzendcode en migratie", () => {
     const send = read("lib/report/send.js");
     expect(send).toMatch(/insert\(\{ scan_id: scan\.id, email_hash: hash \}\)/);
+    expect(send).not.toMatch(/insert\(\{[^}]*\bemail\s*[:,}]/);
     expect(read("supabase/migrations/003_report_sends.sql")).not.toMatch(/\bemail text/);
   });
 
