@@ -165,3 +165,9 @@ input[type="email"], input[type="text"] {
 .result-tag { display: inline-block; margin-left: 8px; background: #fdecea; color: #c62828; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; font-weight: 600; }
 .result-error { color: #c62828; font-weight: 600; margin: 8px 0 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Privacyverklaring */
+.privacy h2 { font-size: 1.25rem; margin-top: 1.8em; }
+.privacy h3 { font-size: 1.05rem; margin: 1.2em 0 0.3em; }
+.privacy ul { padding-left: 1.2em; }
+.privacy li { margin-bottom: 6px; }
